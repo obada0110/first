@@ -32,7 +32,8 @@ checkpoint_failure(){
 }
 [[ -s "$QA/evidence/project-v1.json" ]] || checkpoint_failure 'captured v1 file missing'
 adb install -r "$RUNNER_TEMP/MAX-EDITOR-Phase-3A-Core-Debug.apk" >/dev/null || checkpoint_failure 'install isolated core APK'
-adb shell run-as "$app" sh -c 'cat > files/single-v1.json' < "$QA/evidence/project-v1.json" || checkpoint_failure 'write v1 checkpoint into isolated app data'
+checkpoint_b64=$(base64 -w0 "$QA/evidence/project-v1.json")
+adb shell run-as "$app" sh -c "printf '%s' '$checkpoint_b64' | base64 -d > files/single-v1.json" || checkpoint_failure 'write v1 checkpoint into isolated app data'
 adb exec-out run-as "$app" cat files/single-v1.json > "$QA/evidence/restored-v1.json" || checkpoint_failure 'read restored v1 checkpoint'
 python3 - "$QA/evidence/project-v1.json" "$QA/evidence/restored-v1.json" <<'PY' || checkpoint_failure 'compare restored v1 checkpoint'
 import json,sys
