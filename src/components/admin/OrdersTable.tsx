@@ -53,7 +53,7 @@ export function OrdersTable({ rows }: { rows: OrderRowView[] }) {
           <p>{notice.text}</p>
           {notice.link && (
             <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-              <input readOnly dir="ltr" className="focus-ring w-full rounded-lg border border-line bg-white px-3 py-2 text-xs" value={notice.link} onFocus={(e) => e.target.select()} />
+              <input readOnly dir="ltr" className="focus-ring w-full rounded-lg border border-line bg-surface px-3 py-2 text-xs" value={notice.link} onFocus={(e) => e.target.select()} />
               <button type="button" className={btnGhost} onClick={() => navigator.clipboard?.writeText(notice.link!)}>
                 نسخ الرابط
               </button>

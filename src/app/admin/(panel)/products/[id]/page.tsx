@@ -35,7 +35,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
             <Badge tone={product.status === "published" ? "green" : "gray"}>
               {product.status === "published" ? "منشور" : "مخفي"}
             </Badge>
-            <a href={`/products/${product.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-xl border border-line bg-white px-4 py-2 text-sm font-medium hover:border-brand">
+            <a href={`/products/${product.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium hover:border-brand">
               معاينة الصفحة
             </a>
           </>
@@ -79,7 +79,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
         }))}
       />
 
-      <div className="rounded-2xl border border-danger/20 bg-white p-6">
+      <div className="rounded-2xl border border-danger/20 bg-surface p-6">
         <p className="mb-4 text-sm text-muted">
           لا يمكن حذف منتج له طلبات. أخفِه بدلاً من حذفه للحفاظ على سجلات المبيعات.
         </p>

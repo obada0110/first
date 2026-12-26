@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { VideoPlayer } from "@/components/site/VideoPlayer";
 import { BuyCard } from "@/components/site/BuyCard";
+import { MobileBuyBar } from "@/components/site/MobileBuyBar";
 import {
   AUDIENCE_ICONS,
   Check,
@@ -54,10 +55,10 @@ function HeroPipeline() {
         </div>
         <ol className="mt-6 space-y-3">
           {stages.map((stage, index) => (
-            <li key={stage} className="flex items-center gap-4 rounded-2xl bg-white/[0.06] px-4 py-3">
+            <li key={stage} className="box-pop flex items-center gap-4 rounded-2xl bg-white/[0.06] px-4 py-3">
               <span
                 className={`grid size-8 shrink-0 place-items-center rounded-xl text-sm font-bold ${
-                  index === stages.length - 1 ? "bg-gold text-ink" : "bg-brand/80 text-white"
+                  index === stages.length - 1 ? "bg-gold text-stage" : "bg-brand/80 text-white"
                 }`}
               >
                 {index + 1}
@@ -128,7 +129,7 @@ export default async function HomePage() {
                 </a>
                 <a
                   href="#demo"
-                  className="focus-ring inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 px-7 py-4 text-base font-medium text-white transition hover:bg-white/10"
+                  className="box-pop focus-ring inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 px-7 py-4 text-base font-medium text-white transition hover:bg-white/10"
                 >
                   {settings["hero.secondaryCta"]}
                 </a>
@@ -164,8 +165,8 @@ export default async function HomePage() {
               {problems.map((item, index) => {
                 const Icon = PROBLEM_ICONS[index % PROBLEM_ICONS.length];
                 return (
-                  <article key={item.title} className="card-glow rounded-3xl border border-line bg-paper p-6">
-                    <span className="icon-pop grid size-11 place-items-center rounded-2xl bg-ink text-gold">
+                  <article key={item.title} className="box-pop card-glow rounded-3xl border border-line bg-paper p-6">
+                    <span className="icon-pop grid size-11 place-items-center rounded-2xl bg-panel text-gold">
                       <Icon size={20} />
                     </span>
                     <h3 className="mt-5 text-base font-bold leading-7">{item.title}</h3>
@@ -175,7 +176,7 @@ export default async function HomePage() {
               })}
             </div>
 
-            <div className="mt-14 overflow-hidden rounded-[32px] bg-ink p-8 text-white md:p-12">
+            <div className="mt-14 overflow-hidden rounded-[32px] bg-panel p-8 text-white md:p-12">
               <div className="grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
                 <span className="icon-pop grid size-16 place-items-center rounded-3xl bg-gradient-to-br from-brand to-brand-deep">
                   <Sparkles size={28} />
@@ -197,7 +198,7 @@ export default async function HomePage() {
               {steps.map((step, index) => {
                 const Icon = HOW_ICONS[index % HOW_ICONS.length];
                 return (
-                  <li key={step.title} className="relative rounded-3xl border border-line bg-surface p-6">
+                  <li key={step.title} className="box-pop relative rounded-3xl border border-line bg-surface p-6">
                     <div className="flex items-center justify-between">
                       <span className="icon-pop grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand">
                         <Icon size={22} />
@@ -222,9 +223,9 @@ export default async function HomePage() {
                 {featuredItems.map((item) => {
                   const Icon = KIND_ICON[item.kind] ?? Sparkles;
                   return (
-                    <article key={item.id} className="card-glow rounded-3xl border border-line bg-paper p-6">
+                    <article key={item.id} className="box-pop card-glow rounded-3xl border border-line bg-paper p-6">
                       <div className="flex items-center gap-3">
-                        <span className="icon-pop grid size-10 place-items-center rounded-xl bg-ink text-gold">
+                        <span className="icon-pop grid size-10 place-items-center rounded-xl bg-panel text-gold">
                           <Icon size={18} />
                         </span>
                         <span className="text-xs font-semibold text-brand">{ITEM_KIND_LABELS[item.kind]}</span>
@@ -249,7 +250,7 @@ export default async function HomePage() {
               {audience.map((line, index) => {
                 const Icon = AUDIENCE_ICONS[index % AUDIENCE_ICONS.length];
                 return (
-                  <div key={line} className="flex items-start gap-4 rounded-3xl border border-line bg-surface p-6">
+                  <div key={line} className="box-pop flex items-start gap-4 rounded-3xl border border-line bg-surface p-6">
                     <span className="icon-pop grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
                       <Icon size={18} />
                     </span>
@@ -269,7 +270,7 @@ export default async function HomePage() {
               {requirements.map((item, index) => {
                 const Icon = REQUIREMENT_ICONS[index % REQUIREMENT_ICONS.length];
                 return (
-                  <div key={item.title} className="rounded-3xl border border-line bg-paper p-7">
+                  <div key={item.title} className="box-pop rounded-3xl border border-line bg-paper p-7">
                     <Icon size={22} className="icon-pop text-brand" />
                     <h3 className="mt-5 text-lg font-bold">{item.title}</h3>
                     <p className="mt-2 text-sm leading-7 text-muted">{item.text}</p>
@@ -298,7 +299,7 @@ export default async function HomePage() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
                     href={`/products/${featured.slug}`}
-                    className="focus-ring inline-flex items-center gap-2 rounded-2xl border border-line bg-surface px-5 py-3 text-sm font-semibold hover:border-brand"
+                    className="box-pop focus-ring inline-flex items-center gap-2 rounded-2xl border border-line bg-surface px-5 py-3 text-sm font-semibold hover:border-brand"
                   >
                     تفاصيل المنتج الكاملة <ChevronLeft size={16} className="rtl:rotate-180" />
                   </Link>
@@ -329,7 +330,7 @@ export default async function HomePage() {
                   <Link
                     key={product.id}
                     href={`/products/${product.slug}`}
-                    className="card-glow focus-ring group rounded-3xl border border-line bg-surface p-6 transition hover:-translate-y-1"
+                    className="box-pop card-glow focus-ring group rounded-3xl border border-line bg-surface p-6 transition hover:-translate-y-1"
                   >
                     <p className="text-sm text-muted">{product.tagline}</p>
                     <h4 className="mt-2 text-lg font-bold">{product.title}</h4>
@@ -348,7 +349,7 @@ export default async function HomePage() {
         <section id="faq" className="scroll-mt-24 bg-surface px-5 py-20 md:py-28">
           <div className="mx-auto max-w-3xl">
             <SectionTitle title={settings["faq.heading"]} />
-            <div className="mt-12 divide-y divide-line rounded-3xl border border-line bg-paper">
+            <div className="box-pop mt-12 divide-y divide-line rounded-3xl border border-line bg-paper">
               {faqs.length === 0 && <p className="p-6 text-center text-muted">لا توجد أسئلة منشورة حالياً.</p>}
               {faqs.map((faq) => (
                 <details key={faq.id} className="group p-6 [&_summary::-webkit-details-marker]:hidden">
@@ -366,6 +367,7 @@ export default async function HomePage() {
         </section>
       </main>
 
+      {featured && <MobileBuyBar priceLabel={formatUsd(featured.priceCents)} buttonLabel={settings["hero.primaryCta"]} />}
       <SiteFooter brandName={brand} ownerName={settings["brand.owner"]} supportEmail={supportEmail} supportUrl={supportUrl} />
     </>
   );

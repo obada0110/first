@@ -54,7 +54,7 @@ export function BuyCard({
       </div>
 
       {canceled && (
-        <div className="mt-5 rounded-2xl bg-gold/15 px-4 py-3 text-sm text-ink">
+        <div className="box-pop mt-5 rounded-2xl bg-gold/15 px-4 py-3 text-sm text-ink">
           تم إلغاء عملية الدفع. يمكنك المحاولة مرة أخرى متى شئت.
         </div>
       )}
@@ -98,20 +98,20 @@ export function BuyCard({
           {loading ? "جارٍ تحويلك إلى الدفع..." : `اشترِ الآن · ${priceLabel}`}
         </button>
         {error && (
-          <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
+          <p role="alert" className="box-pop rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
             {error}
           </p>
         )}
       </form>
 
       {!paymentsEnabled && (
-        <div role="status" className="mt-5 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm leading-7">
+        <div role="status" className="box-pop mt-5 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm leading-7">
           <p className="font-semibold">الشراء غير متاح حالياً</p>
           <p className="text-ink/75">{paymentStatusLabel}. لن تُنفَّذ أي عملية دفع قبل ربط مزود دفع حقيقي.</p>
         </div>
       )}
       {paymentsEnabled && !hasFiles && (
-        <div role="status" className="mt-5 rounded-2xl border border-line bg-paper px-4 py-3 text-sm text-ink/75">
+        <div role="status" className="box-pop mt-5 rounded-2xl border border-line bg-paper px-4 py-3 text-sm text-ink/75">
           ملفات هذا المنتج قيد الإعداد، وسيُفتح الشراء فور رفعها.
         </div>
       )}

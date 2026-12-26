@@ -59,7 +59,7 @@ export default async function CheckoutSuccessPage({
                 </span>
                 <h1 className="mt-6 text-2xl font-bold">تم تأكيد الدفع بنجاح</h1>
                 <p className="mt-3 text-muted">شكراً لشرائك {productTitle && <strong className="text-ink">{productTitle}</strong>}.</p>
-                <div className="mt-6 rounded-2xl bg-paper p-5 text-sm leading-7">
+                <div className="box-pop mt-6 rounded-2xl bg-paper p-5 text-sm leading-7">
                   <p className="flex items-center justify-center gap-2 font-semibold">
                     <Mail size={16} className="text-brand" /> أرسلنا رابط التحميل إلى بريدك الإلكتروني
                   </p>

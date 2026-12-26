@@ -15,7 +15,7 @@ export function VideoPlayer({
   aspect?: "video" | "portrait";
 }) {
   const shape = aspect === "portrait" ? "mx-auto aspect-[9/16] w-full max-w-sm" : "aspect-video w-full";
-  const frameClass = `relative ${shape} overflow-hidden rounded-[28px] bg-ink ${className}`;
+  const frameClass = `relative ${shape} overflow-hidden rounded-[28px] bg-stage ${className}`;
 
   if (!url) {
     return (

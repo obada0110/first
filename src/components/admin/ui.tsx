@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export const inputClass =
-  "focus-ring w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-brand disabled:opacity-60";
+  "focus-ring w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm outline-none transition focus:border-brand disabled:opacity-60";
 
 export const labelClass = "mb-1.5 block text-sm font-medium text-ink/80";
 
@@ -9,10 +9,10 @@ export const btnPrimary =
   "btn-primary focus-ring inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed";
 
 export const btnGhost =
-  "focus-ring inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2 text-sm font-medium text-ink transition hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-50";
+  "focus-ring inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-50";
 
 export const btnDanger =
-  "focus-ring inline-flex items-center justify-center gap-2 rounded-xl border border-danger/30 bg-white px-4 py-2 text-sm font-medium text-danger transition hover:bg-danger/5 disabled:opacity-50";
+  "focus-ring inline-flex items-center justify-center gap-2 rounded-xl border border-danger/30 bg-surface px-4 py-2 text-sm font-medium text-danger transition hover:bg-danger/5 disabled:opacity-50";
 
 export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
   return (

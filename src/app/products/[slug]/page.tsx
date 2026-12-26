@@ -94,14 +94,14 @@ export default async function ProductPage({ params, searchParams }: Props) {
             </div>
 
             <aside className="space-y-6">
-              <div className="card-glow rounded-3xl border border-line bg-surface p-7">
+              <div className="box-pop card-glow rounded-3xl border border-line bg-surface p-7">
                 <h2 className="text-lg font-bold">المتطلبات</h2>
                 <ul className="mt-5 space-y-4">
                   {requirements.map((item, index) => {
                     const Icon = REQUIREMENT_ICONS[index % REQUIREMENT_ICONS.length];
                     return (
                       <li key={item.title} className="flex gap-3">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
+                        <span className="icon-pop grid size-9 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
                           <Icon size={17} />
                         </span>
                         <span>
@@ -113,7 +113,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
                   })}
                 </ul>
               </div>
-              <div className="rounded-3xl border border-line bg-surface p-7 text-sm leading-7 text-muted">
+              <div className="box-pop rounded-3xl border border-line bg-surface p-7 text-sm leading-7 text-muted">
                 <p className="flex items-start gap-3">
                   <Check size={16} className="mt-1 shrink-0 text-mint" />
                   بعد تأكيد الدفع يصلك بريد يحتوي على رابط تحميل آمن.
@@ -137,9 +137,9 @@ export default async function ProductPage({ params, searchParams }: Props) {
                 {items.map((item) => {
                   const Icon = KIND_ICON[item.kind] ?? Sparkles;
                   return (
-                    <article key={item.id} className="card-glow rounded-3xl border border-line bg-paper p-6">
+                    <article key={item.id} className="box-pop card-glow rounded-3xl border border-line bg-paper p-6">
                       <div className="flex items-center gap-3">
-                        <span className="grid size-10 place-items-center rounded-xl bg-ink text-gold">
+                        <span className="icon-pop grid size-10 place-items-center rounded-xl bg-panel text-gold">
                           <Icon size={18} />
                         </span>
                         <span className="text-xs font-semibold text-brand">{ITEM_KIND_LABELS[item.kind]}</span>
@@ -157,7 +157,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
         <section className="px-5 py-20">
           <div className="mx-auto max-w-3xl">
             <h2 className="text-2xl font-bold">الأسئلة الشائعة</h2>
-            <div className="mt-8 divide-y divide-line rounded-3xl border border-line bg-surface">
+            <div className="box-pop mt-8 divide-y divide-line rounded-3xl border border-line bg-surface">
               {faqs.map((faq) => (
                 <details key={faq.id} className="group p-6">
                   <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">

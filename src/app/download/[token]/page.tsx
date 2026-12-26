@@ -63,7 +63,7 @@ async function DownloadList({
       </p>
 
       {files.length === 0 ? (
-        <p className="mt-8 rounded-2xl bg-paper p-5 text-sm text-muted">
+        <p className="box-pop mt-8 rounded-2xl bg-paper p-5 text-sm text-muted">
           ملفات المنتج قيد الإعداد. تواصل مع الدعم إذا لزم الأمر.
         </p>
       ) : (

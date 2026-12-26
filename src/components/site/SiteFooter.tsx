@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandName } from "@/components/site/BrandName";
 
 export function SiteFooter({
   brandName,
@@ -15,17 +16,17 @@ export function SiteFooter({
     <footer className="stage-dark text-white/80">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
         <div>
-          <p className="text-lg font-semibold text-white">{brandName}</p>
+          <BrandName name={brandName} className="text-xl md:text-2xl" />
           <p className="mt-3 max-w-xs text-sm leading-7 text-white/60">
             منتجات رقمية عملية لصناعة الفيديوهات بالذكاء الاصطناعي، مع مسار واضح من الفكرة حتى الفيديو النهائي.
           </p>
         </div>
 
         <nav aria-label="روابط الموقع" className="grid grid-cols-2 gap-3 text-sm">
-          <a href="/#demo" className="hover:text-white">الفيديو التجريبي</a>
-          <a href="/#how" className="hover:text-white">كيف يعمل؟</a>
-          <a href="/#buy" className="hover:text-white">السعر والشراء</a>
-          <a href="/#faq" className="hover:text-white">الأسئلة الشائعة</a>
+          <Link href="/#demo" className="hover:text-white">الفيديو التجريبي</Link>
+          <Link href="/#how" className="hover:text-white">كيف يعمل؟</Link>
+          <Link href="/#buy" className="hover:text-white">السعر والشراء</Link>
+          <Link href="/#faq" className="hover:text-white">الأسئلة الشائعة</Link>
           <Link href="/policies/privacy" className="hover:text-white">سياسة الخصوصية</Link>
           <Link href="/policies/terms" className="hover:text-white">شروط الاستخدام</Link>
           <Link href="/policies/refund" className="hover:text-white">سياسة الاسترداد</Link>

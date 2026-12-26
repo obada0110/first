@@ -21,7 +21,7 @@ export default async function AdminLoginPage() {
           <h1 className="mt-5 text-2xl font-bold">لوحة التحكم</h1>
           <p className="mt-2 text-sm text-white/60">{settings["brand.name"]} · للمدير المصرح له فقط</p>
         </div>
-        <div className="rounded-[28px] bg-white p-8 text-ink shadow-2xl">
+        <div className="rounded-[28px] bg-surface p-8 text-ink shadow-2xl">
           {getSessionSecret() ? (
             <LoginForm />
           ) : (
