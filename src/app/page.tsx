@@ -13,7 +13,6 @@ import {
   PROBLEM_ICONS,
   REQUIREMENT_ICONS,
   Sparkles,
-  Mic,
 } from "@/components/site/icons";
 import { getPublishedProducts, getProductItems, ITEM_KIND_LABELS } from "@/lib/catalog";
 import { getSettings, parseLines, parsePairs } from "@/lib/settings";
@@ -25,7 +24,7 @@ export const dynamic = "force-dynamic";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft px-3.5 py-1.5 text-xs font-semibold text-brand">
+    <p className="box-pop inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft px-3.5 py-1.5 text-xs font-semibold text-brand">
       {children}
     </p>
   );
@@ -72,10 +71,6 @@ function HeroPipeline() {
             </li>
           ))}
         </ol>
-        <div className="mt-5 flex items-center gap-3 rounded-2xl border border-dashed border-white/20 px-4 py-3 text-sm text-white/75">
-          <Mic size={16} className="shrink-0 text-gold" />
-          <span>التعليق الصوتي تنشئه بنفسك عبر ElevenLabs</span>
-        </div>
         <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10">
           <div className="flow-line h-full w-full rounded-full bg-gradient-to-r from-brand via-brand to-gold" />
         </div>
@@ -122,7 +117,7 @@ export default async function HomePage() {
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={featured ? "#buy" : "#demo"}
-                  className="btn-primary focus-ring inline-flex items-center justify-center gap-2 rounded-2xl px-7 py-4 text-base font-semibold text-white"
+                  className="icon-pop btn-primary focus-ring inline-flex items-center justify-center gap-2 rounded-2xl px-7 py-4 text-base font-semibold text-white"
                 >
                   {settings["hero.primaryCta"]} {featured && <span dir="ltr">· {formatUsd(featured.priceCents)}</span>}
                   <ChevronLeft size={18} className="rtl:rotate-180" />
@@ -176,7 +171,7 @@ export default async function HomePage() {
               })}
             </div>
 
-            <div className="mt-14 overflow-hidden rounded-[32px] bg-panel p-8 text-white md:p-12">
+            <div className="box-pop mt-14 overflow-hidden rounded-[32px] bg-panel p-8 text-white md:p-12">
               <div className="grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
                 <span className="icon-pop grid size-16 place-items-center rounded-3xl bg-gradient-to-br from-brand to-brand-deep">
                   <Sparkles size={28} />
@@ -316,7 +311,7 @@ export default async function HomePage() {
                 paymentStatusLabel={paymentStatus.label}
               />
             ) : (
-              <div className="rounded-[28px] border border-dashed border-line p-8 text-center text-muted">
+              <div className="box-pop rounded-[28px] border border-dashed border-line p-8 text-center text-muted">
                 لا توجد منتجات منشورة حالياً.
               </div>
             )}

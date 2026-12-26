@@ -54,7 +54,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
             </nav>
             <div className="mt-8 grid items-start gap-12 lg:grid-cols-[1.15fr_0.85fr]">
               <div className="reveal">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs text-white/80">
+                <span className="box-pop inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs text-white/80">
                   <Sparkles size={13} className="text-gold" /> منتج رقمي
                 </span>
                 <h1 className="mt-6 text-4xl font-bold leading-[1.3] tracking-tight md:text-5xl">{product.title}</h1>

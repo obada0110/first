@@ -5,7 +5,7 @@
 export function BrandName({ name, className = "" }: { name: string; className?: string }) {
   const match = /^(.*?)«([^»]+)»(.*)$/.exec(name);
   const channelStyle =
-    "bg-gradient-to-l from-gold via-[#ffb3d9] to-[#b9a8ff] bg-clip-text font-extrabold text-transparent";
+    "font-brand bg-gradient-to-l from-gold via-[#ffb3d9] to-[#b9a8ff] bg-clip-text font-bold text-transparent";
 
   if (!match) {
     return <span className={`${channelStyle} ${className}`}>{name}</span>;

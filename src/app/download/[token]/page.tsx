@@ -27,7 +27,7 @@ export default async function DownloadPage({ params }: { params: Promise<{ token
       <main className="px-5 py-20">
         <div className="mx-auto max-w-2xl">
           {!check.ok ? (
-            <div className="card-glow reveal rounded-[32px] border border-line bg-surface p-10 text-center">
+            <div className="box-pop card-glow reveal rounded-[32px] border border-line bg-surface p-10 text-center">
               <Lock className="mx-auto text-danger" size={36} />
               <h1 className="mt-6 text-2xl font-bold">لا يمكن فتح الرابط</h1>
               <p className="mt-3 text-muted">{REASONS[check.reason] ?? "رابط غير متاح."}</p>
@@ -55,7 +55,7 @@ async function DownloadList({
 }) {
   const files = await getFilesForProduct(productId);
   return (
-    <div className="card-glow reveal rounded-[32px] border border-line bg-surface p-8 md:p-10">
+    <div className="box-pop card-glow reveal rounded-[32px] border border-line bg-surface p-8 md:p-10">
       <p className="text-sm font-medium text-brand">تحميل آمن</p>
       <h1 className="mt-2 text-2xl font-bold">{productTitle}</h1>
       <p className="mt-3 text-sm text-muted">
@@ -76,7 +76,7 @@ async function DownloadList({
               </div>
               <a
                 href={`/api/download/${encodeURIComponent(token)}/${file.id}`}
-                className="btn-primary focus-ring inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
+                className="icon-pop btn-primary focus-ring inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
               >
                 <Download size={16} /> تحميل
               </a>

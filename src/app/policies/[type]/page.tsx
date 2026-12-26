@@ -28,7 +28,7 @@ export default async function PolicyPage({ params }: { params: Promise<{ type: s
     <>
       <SiteHeader brandName={settings["brand.name"]} tagline={settings["brand.tagline"]} />
       <main className="px-5 py-20">
-        <article className="mx-auto max-w-3xl rounded-[32px] border border-line bg-surface p-8 md:p-12">
+        <article className="box-pop mx-auto max-w-3xl rounded-[32px] border border-line bg-surface p-8 md:p-12">
           <h1 className="text-3xl font-bold">{policy.title}</h1>
           <div className="mt-8 space-y-5 text-base leading-8 text-ink/80">
             {paragraphs.length === 0 ? (

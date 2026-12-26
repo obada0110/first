@@ -21,6 +21,31 @@
   --color-panel: #0b0a12;
 }
 
+/* خطّا TF1 وTF2 (ملفاتهما في public/fonts) */
+@font-face {
+  font-family: "VIP Hala TF";
+  src: url("/fonts/vip-hala-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cairo Black TF";
+  src: url("/fonts/cairo-black.ttf") format("truetype");
+  font-weight: 900;
+  font-display: swap;
+}
+
+.font-display {
+  font-family: "Cairo Black TF", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+.font-brand {
+  font-family: "VIP Hala TF", "Cairo Black TF", "IBM Plex Sans Arabic", sans-serif;
+}
+h1,
+h2 {
+  font-family: "Cairo Black TF", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
 /* الوضع الداكن: يُفعَّل عبر data-theme="dark" على عنصر html */
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -154,9 +179,25 @@ body {
 }
 
 /* حركة الضغط: تكبير خفيف مع زيادة استدارة الحواف */
+@property --gold-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes gold-orbit {
+  to {
+    --gold-angle: 360deg;
+  }
+}
+
 .icon-pop,
 .box-pop {
+  position: relative;
+  isolation: isolate;
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.35s ease, box-shadow 0.35s ease;
+}
+.box-pop {
+  border-radius: 2rem;
 }
 .icon-pop:hover,
 .icon-pop:active {
@@ -166,7 +207,48 @@ body {
 .box-pop:hover,
 .box-pop:active {
   transform: scale(1.03);
-  border-radius: 2rem;
+  border-radius: 2.5rem;
+}
+
+/* خط ذهبي متحرك يدور على حواف الأيقونات والمربعات عند المرور والضغط والتركيز بلوحة المفاتيح */
+.icon-pop::before,
+.box-pop::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--gold-angle),
+    transparent 0deg,
+    transparent 230deg,
+    var(--color-gold) 290deg,
+    #fff3cf 320deg,
+    var(--color-gold) 345deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+.icon-pop:hover::before,
+.icon-pop:active::before,
+.icon-pop:focus-visible::before,
+.box-pop:hover::before,
+.box-pop:active::before,
+.box-pop:focus-visible::before {
+  opacity: 1;
+  animation: gold-orbit 2.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-pop::before,
+  .box-pop::before {
+    animation: none !important;
+  }
 }
 
 /* كل أيقونة lucide في الموقع (ما عدا الموجودة داخل مربع .icon-pop حتى لا تتضاعف الحركة) */

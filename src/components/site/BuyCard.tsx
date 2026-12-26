@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { apiJson } from "@/lib/client-api";
 import { Check, Download, Lock, ShieldCheck } from "lucide-react";
 
@@ -45,7 +46,7 @@ export function BuyCard({
   }
 
   return (
-    <div id="buy-card" className="card-glow rounded-[28px] border border-line bg-surface p-7 md:p-8">
+    <div id="buy-card" className="box-pop card-glow rounded-[28px] border border-line bg-surface p-7 md:p-8">
       <p className="text-sm font-medium text-brand">منتج رقمي</p>
       <h3 className="mt-2 text-xl font-bold leading-snug">{productTitle}</h3>
       <div className="mt-5 flex items-end gap-2">
@@ -74,35 +75,49 @@ export function BuyCard({
         ))}
       </ul>
 
-      <form onSubmit={startCheckout} className="mt-7 space-y-3" noValidate>
-        <label htmlFor="buyer-email" className="block text-sm font-medium">
-          بريدك الإلكتروني لاستلام رابط التحميل
-        </label>
-        <input
-          id="buyer-email"
-          type="email"
-          dir="ltr"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          disabled={!canBuy || loading}
-          placeholder="name@example.com"
-          className="focus-ring w-full rounded-2xl border border-line bg-paper px-4 py-3.5 text-start outline-none transition focus:border-brand disabled:opacity-60"
-        />
-        <button
-          type="submit"
-          disabled={!canBuy || loading}
-          className="btn-primary focus-ring flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-semibold text-white"
-        >
-          {loading ? "جارٍ تحويلك إلى الدفع..." : `اشترِ الآن · ${priceLabel}`}
-        </button>
-        {error && (
-          <p role="alert" className="box-pop rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
-            {error}
+      {canBuy ? (
+        <form onSubmit={startCheckout} className="mt-7 space-y-3" noValidate>
+          <label htmlFor="buyer-email" className="block text-sm font-medium">
+            بريدك الإلكتروني لاستلام رابط التحميل
+          </label>
+          <input
+            id="buyer-email"
+            type="email"
+            dir="ltr"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={!canBuy || loading}
+            placeholder="name@example.com"
+            className="focus-ring w-full rounded-2xl border border-line bg-paper px-4 py-3.5 text-start outline-none transition focus:border-brand disabled:opacity-60"
+          />
+          <button
+            type="submit"
+            disabled={!canBuy || loading}
+            className="icon-pop btn-primary focus-ring flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-semibold text-white"
+          >
+            {loading ? "جارٍ تحويلك إلى الدفع..." : `اشترِ الآن · ${priceLabel}`}
+          </button>
+          {error && (
+            <p role="alert" className="box-pop rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
+              {error}
+            </p>
+          )}
+        </form>
+      ) : (
+        <div className="mt-7 space-y-3">
+          <Link
+            href={`/reserve/${productSlug}`}
+            className="btn-primary focus-ring icon-pop flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-semibold text-white"
+          >
+            احجز نسختك · {priceLabel}
+          </Link>
+          <p className="text-center text-xs leading-6 text-muted">
+            الحجز يحفظ بريدك فقط، ولا يُخصم أي مبلغ.
           </p>
-        )}
-      </form>
+        </div>
+      )}
 
       {!paymentsEnabled && (
         <div role="status" className="box-pop mt-5 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm leading-7">

@@ -166,6 +166,27 @@ export const siteSettings = pgTable("site_settings", {
   updatedAt: updatedAtCol(),
 });
 
+/**
+ * حجوزات البريد: يسجّل الزائر بريده لحجز نسخة من منتج لم يُفعَّل شراؤه بعد.
+ * لا يُخصم أي مبلغ، ولا يُعد الحجز طلباً مدفوعاً. الإدارة تُصدّرها كملف CSV.
+ */
+export const reservations = pgTable(
+  "reservations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    productId: uuid("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    productTitle: text("product_title").notNull(),
+    email: text("email").notNull(),
+    createdAt: createdAtCol(),
+  },
+  (t) => [
+    uniqueIndex("reservations_product_email_uq").on(t.productId, t.email),
+    index("reservations_created_idx").on(t.createdAt),
+  ],
+);
+
 /** الأسئلة الشائعة */
 export const faqs = pgTable("faqs", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -181,3 +202,4 @@ export type ProductItem = typeof productItems.$inferSelect;
 export type ProductFile = typeof productFiles.$inferSelect;
 export type Order = typeof orders.$inferSelect;
 export type Faq = typeof faqs.$inferSelect;
+export type Reservation = typeof reservations.$inferSelect;

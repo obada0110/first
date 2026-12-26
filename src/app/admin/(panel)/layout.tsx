@@ -11,6 +11,7 @@ const NAV = [
   { href: "/admin", label: "الإحصائيات" },
   { href: "/admin/products", label: "المنتجات" },
   { href: "/admin/orders", label: "الطلبات" },
+  { href: "/admin/reservations", label: "الحجوزات" },
   { href: "/admin/site", label: "محتوى الموقع" },
   { href: "/admin/faqs", label: "الأسئلة الشائعة" },
 ];

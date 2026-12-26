@@ -51,7 +51,7 @@ export default async function CheckoutSuccessPage({
       <SiteHeader brandName={settings["brand.name"]} tagline={settings["brand.tagline"]} />
       <main className="px-5 py-20">
         <div className="mx-auto max-w-xl">
-          <div className="card-glow reveal rounded-[32px] border border-line bg-surface p-10 text-center">
+          <div className="box-pop card-glow reveal rounded-[32px] border border-line bg-surface p-10 text-center">
             {state === "paid" && (
               <>
                 <span className="mx-auto grid size-16 place-items-center rounded-full bg-mint/15 text-mint">
@@ -103,7 +103,7 @@ export default async function CheckoutSuccessPage({
 
             <Link
               href="/"
-              className="btn-primary focus-ring mt-8 inline-flex rounded-2xl px-7 py-3.5 text-sm font-semibold text-white"
+              className="icon-pop btn-primary focus-ring mt-8 inline-flex rounded-2xl px-7 py-3.5 text-sm font-semibold text-white"
             >
               العودة إلى الرئيسية
             </Link>
