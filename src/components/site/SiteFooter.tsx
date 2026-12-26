@@ -54,7 +54,7 @@ export async function SiteFooter({
                     href={youtube}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="focus-ring icon-pop inline-flex w-fit items-center rounded-full border border-white/20 px-4 py-2 text-white hover:bg-white/10"
+                    className="focus-ring gold-edge inline-flex w-fit items-center rounded-full border border-white/20 px-4 py-2 text-white hover:bg-white/10"
                   >
                     شاهد قناتنا على يوتيوب
                   </a>
@@ -64,7 +64,7 @@ export async function SiteFooter({
                     href={facebook}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="focus-ring icon-pop inline-flex w-fit items-center rounded-full border border-white/20 px-4 py-2 text-white hover:bg-white/10"
+                    className="focus-ring gold-edge inline-flex w-fit items-center rounded-full border border-white/20 px-4 py-2 text-white hover:bg-white/10"
                   >
                     تابع صفحتنا على فيسبوك
                   </a>

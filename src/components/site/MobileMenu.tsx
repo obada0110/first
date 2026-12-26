@@ -72,7 +72,7 @@ export function MobileMenu({
             <Link
               href={ctaHref}
               onClick={() => setOpen(false)}
-              className="btn-primary icon-pop mt-4 block rounded-2xl px-5 py-4 text-center text-base font-semibold text-white"
+              className="btn-primary gold-edge mt-4 block rounded-2xl px-5 py-4 text-center text-base font-semibold text-white"
             >
               {ctaLabel}
             </Link>

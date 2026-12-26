@@ -4,7 +4,7 @@ import { useState } from "react";
 import { apiJson } from "@/lib/client-api";
 import { Check, Lock } from "lucide-react";
 
-/** نموذج تسجيل البريد لحين تفعيل الدفع. يعرض نجاحاً فقط بعد أن يحفظ الخادم البريد فعلياً. */
+/** نموذج تسجيل البريد لحين تفعيل الدفع. يعرض نجاحاً فقط بعد أن يحفظ الخادم البريد ويُرسل رسالة التأكيد. */
 export function ReserveForm({ productSlug, productTitle }: { productSlug: string; productTitle: string }) {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -16,10 +16,18 @@ export function ReserveForm({ productSlug, productTitle }: { productSlug: string
     if (loading) return;
     setError(null);
     setLoading(true);
-    const result = await apiJson<{ message?: string }>("/api/reservations", "POST", { productSlug, email });
+    const result = await apiJson<{ message?: string; emailSent?: boolean }>("/api/reservations", "POST", {
+      productSlug,
+      email,
+    });
     setLoading(false);
-    if (result.ok) {
+    if (result.ok && result.data.emailSent) {
       setSaved(result.data.message ?? "تم تسجيل بريدك.");
+      return;
+    }
+    if (result.ok) {
+      // الحجز محفوظ لكن الرسالة لم تُرسل: نبقي النموذج ليُعاد الإرسال
+      setError(result.data.message ?? "تعذّر إرسال رسالة التأكيد. أعد المحاولة.");
       return;
     }
     setError(result.error || "تعذّر تسجيل البريد. حاول مرة أخرى.");
@@ -59,7 +67,7 @@ export function ReserveForm({ productSlug, productTitle }: { productSlug: string
       <button
         type="submit"
         disabled={loading}
-        className="btn-primary focus-ring icon-pop flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-semibold text-white disabled:opacity-60"
+        className="btn-primary focus-ring gold-edge flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-semibold text-white disabled:opacity-60"
       >
         {loading ? "جارٍ التسجيل..." : "تأكيد بريدي"}
       </button>

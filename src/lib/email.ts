@@ -77,6 +77,38 @@ function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
+export function buildReservationEmail(input: { brandName: string; productTitle: string; supportEmail: string }) {
+  const product = escapeHtml(input.productTitle);
+  const brand = escapeHtml(input.brandName);
+  const subject = `تم تسجيل بريدك لمنتج: ${input.productTitle}`;
+  const support = input.supportEmail
+    ? `<p style="margin:16px 0 0;font-size:13px;color:#555">للاستفسار: ${escapeHtml(input.supportEmail)}</p>`
+    : "";
+  const html = `<!doctype html><html lang="ar" dir="rtl"><body style="margin:0;background:#f7f5f1;font-family:Tahoma,Arial,sans-serif;color:#0c0b14">
+  <div style="max-width:560px;margin:0 auto;padding:32px 20px">
+    <div style="background:#0c0b14;color:#fff;border-radius:16px;padding:28px">
+      <p style="margin:0;font-size:13px;color:#b9b3cc">${brand}</p>
+      <h1 style="margin:12px 0 0;font-size:22px;line-height:1.5">تم تسجيل بريدك</h1>
+    </div>
+    <div style="background:#fff;border-radius:16px;padding:28px;margin-top:16px;line-height:1.9">
+      <p style="margin:0">المنتج: <strong>${product}</strong></p>
+      <p style="margin:16px 0 0">شكراً لاهتمامك. تم تسجيل بريدك لهذا المنتج.</p>
+      <p style="margin:16px 0 0"><strong>الدفع غير مفعّل بعد</strong>، لذلك لم يُخصم أي مبلغ ولم يكتمل أي شراء.</p>
+      <p style="margin:16px 0 0">سنخبرك على هذا البريد في حال توفرت وسيلة الدفع.</p>
+      ${support}
+    </div>
+  </div></body></html>`;
+  const text = [
+    `تم تسجيل بريدك لمنتج: ${input.productTitle}.`,
+    "شكراً لاهتمامك. الدفع غير مفعّل بعد، لذلك لم يُخصم أي مبلغ ولم يكتمل أي شراء.",
+    "سنخبرك على هذا البريد في حال توفرت وسيلة الدفع.",
+    input.supportEmail ? `للاستفسار: ${input.supportEmail}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return { subject, html, text };
+}
+
 export function buildDeliveryEmail(input: {
   projectName: string;
   productTitle: string;

@@ -117,7 +117,7 @@ export default async function HomePage() {
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={featured ? "#buy" : "#demo"}
-                  className="icon-pop btn-primary focus-ring inline-flex items-center justify-center gap-2 rounded-2xl px-7 py-4 text-base font-semibold text-white"
+                  className="gold-edge btn-primary focus-ring inline-flex items-center justify-center gap-2 rounded-2xl px-7 py-4 text-base font-semibold text-white"
                 >
                   {settings["hero.primaryCta"]} {featured && <span dir="ltr">· {formatUsd(featured.priceCents)}</span>}
                   <ChevronLeft size={18} className="rtl:rotate-180" />

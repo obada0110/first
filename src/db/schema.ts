@@ -179,6 +179,8 @@ export const reservations = pgTable(
       .references(() => products.id, { onDelete: "cascade" }),
     productTitle: text("product_title").notNull(),
     email: text("email").notNull(),
+    /** وقت إرسال رسالة التأكيد للمشتري. يبقى فارغاً إذا فشل الإرسال فتُعاد المحاولة عند إعادة الإرسال */
+    confirmationSentAt: timestamp("confirmation_sent_at", { withTimezone: true }),
     createdAt: createdAtCol(),
   },
   (t) => [

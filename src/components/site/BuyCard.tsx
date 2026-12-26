@@ -95,7 +95,7 @@ export function BuyCard({
           <button
             type="submit"
             disabled={!canBuy || loading}
-            className="icon-pop btn-primary focus-ring flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-semibold text-white"
+            className="gold-edge btn-primary focus-ring flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-semibold text-white"
           >
             {loading ? "جارٍ تحويلك إلى الدفع..." : `شراء الآن · ${priceLabel}`}
           </button>
@@ -109,7 +109,7 @@ export function BuyCard({
         <div className="mt-7 space-y-3">
           <Link
             href={`/reserve/${productSlug}`}
-            className="btn-primary focus-ring icon-pop flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-semibold text-white"
+            className="btn-primary focus-ring gold-edge flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-semibold text-white"
           >
             شراء الآن · {priceLabel}
           </Link>

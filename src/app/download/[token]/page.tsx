@@ -76,7 +76,7 @@ async function DownloadList({
               </div>
               <a
                 href={`/api/download/${encodeURIComponent(token)}/${file.id}`}
-                className="icon-pop btn-primary focus-ring inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
+                className="gold-edge btn-primary focus-ring inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
               >
                 <Download size={16} /> تحميل
               </a>

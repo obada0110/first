@@ -103,7 +103,7 @@ export default async function CheckoutSuccessPage({
 
             <Link
               href="/"
-              className="icon-pop btn-primary focus-ring mt-8 inline-flex rounded-2xl px-7 py-3.5 text-sm font-semibold text-white"
+              className="gold-edge btn-primary focus-ring mt-8 inline-flex rounded-2xl px-7 py-3.5 text-sm font-semibold text-white"
             >
               العودة إلى الرئيسية
             </Link>

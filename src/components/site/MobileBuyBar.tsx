@@ -34,7 +34,7 @@ export function MobileBuyBar({ priceLabel, buttonLabel }: { priceLabel: string; 
       </div>
       <Link href="/#buy"
         tabIndex={hidden ? -1 : 0}
-        className="btn-primary focus-ring icon-pop rounded-xl px-5 py-3 text-sm font-semibold text-white"
+        className="btn-primary focus-ring gold-edge rounded-xl px-5 py-3 text-sm font-semibold text-white"
       >
         {buttonLabel}
       </Link>

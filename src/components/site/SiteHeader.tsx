@@ -42,7 +42,7 @@ export function SiteHeader({ brandName, tagline }: { brandName: string; tagline:
           <ThemeToggle />
           <Link
             href="/#buy"
-            className="icon-pop btn-primary focus-ring hidden rounded-full px-5 py-2.5 text-sm font-semibold text-white sm:inline-flex"
+            className="gold-edge btn-primary focus-ring hidden rounded-full px-5 py-2.5 text-sm font-semibold text-white sm:inline-flex"
           >
             شراء الآن
           </Link>
