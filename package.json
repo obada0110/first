@@ -1,0 +1,42 @@
+{
+  "name": "digital-store",
+  "version": "0.1.0",
+  "private": true,
+  "description": "متجر منتجات رقمية عربي — صفحة بيع، لوحة تحكم، طلبات، دفع قابل للربط، وتسليم آمن",
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node scripts/migrate.mjs",
+    "admin:create": "node scripts/create-admin.mjs",
+    "test": "node tests/e2e.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:webhook": "node tests/webhook.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.2.5",
+    "@fontsource/ibm-plex-sans-arabic": "^5.2.5",
+    "@libsql/client": "^0.15.9",
+    "drizzle-orm": "^0.44.4",
+    "lucide-react": "^0.541.0",
+    "next": "15.5.31",
+    "nodemailer": "^7.0.5",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.17.2",
+    "@types/nodemailer": "^6.4.17",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "autoprefixer": "^10.4.21",
+    "drizzle-kit": "^0.31.4",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.2"
+  }
+}
