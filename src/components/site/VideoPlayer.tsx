@@ -2,8 +2,20 @@
  * مشغل فيديو العرض. يدعم: YouTube، Vimeo، ملفات mp4/webm/mov (مرفوعة أو مباشرة).
  * إذا لم يكن هناك رابط فعلي يُعرض تنبيه صريح بدلاً من أي فيديو وهمي.
  */
-export function VideoPlayer({ url, title, className = "" }: { url: string; title: string; className?: string }) {
-  const frameClass = `relative aspect-video w-full overflow-hidden rounded-[28px] bg-ink ${className}`;
+export function VideoPlayer({
+  url,
+  title,
+  className = "",
+  aspect = "video",
+}: {
+  url: string;
+  title: string;
+  className?: string;
+  /** video: أفقي 16:9 - portrait: عمودي 9:16 يناسب فيديوهات الجوال */
+  aspect?: "video" | "portrait";
+}) {
+  const shape = aspect === "portrait" ? "mx-auto aspect-[9/16] w-full max-w-sm" : "aspect-video w-full";
+  const frameClass = `relative ${shape} overflow-hidden rounded-[28px] bg-ink ${className}`;
 
   if (!url) {
     return (

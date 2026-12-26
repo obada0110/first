@@ -151,7 +151,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-5xl">
             <SectionTitle title={settings["demo.heading"]} text={settings["demo.description"]} />
             <div className="mt-12">
-              <VideoPlayer url={settings["demo.videoUrl"]} title={settings["demo.heading"]} />
+              <VideoPlayer url={settings["demo.videoUrl"]} title={settings["demo.heading"]} aspect="portrait" />
             </div>
           </div>
         </section>
@@ -165,7 +165,7 @@ export default async function HomePage() {
                 const Icon = PROBLEM_ICONS[index % PROBLEM_ICONS.length];
                 return (
                   <article key={item.title} className="card-glow rounded-3xl border border-line bg-paper p-6">
-                    <span className="grid size-11 place-items-center rounded-2xl bg-ink text-gold">
+                    <span className="icon-pop grid size-11 place-items-center rounded-2xl bg-ink text-gold">
                       <Icon size={20} />
                     </span>
                     <h3 className="mt-5 text-base font-bold leading-7">{item.title}</h3>
@@ -177,7 +177,7 @@ export default async function HomePage() {
 
             <div className="mt-14 overflow-hidden rounded-[32px] bg-ink p-8 text-white md:p-12">
               <div className="grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
-                <span className="grid size-16 place-items-center rounded-3xl bg-gradient-to-br from-brand to-brand-deep">
+                <span className="icon-pop grid size-16 place-items-center rounded-3xl bg-gradient-to-br from-brand to-brand-deep">
                   <Sparkles size={28} />
                 </span>
                 <div>
@@ -199,7 +199,7 @@ export default async function HomePage() {
                 return (
                   <li key={step.title} className="relative rounded-3xl border border-line bg-surface p-6">
                     <div className="flex items-center justify-between">
-                      <span className="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand">
+                      <span className="icon-pop grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand">
                         <Icon size={22} />
                       </span>
                       <span className="text-4xl font-bold text-ink/10">{String(index + 1).padStart(2, "0")}</span>
@@ -224,7 +224,7 @@ export default async function HomePage() {
                   return (
                     <article key={item.id} className="card-glow rounded-3xl border border-line bg-paper p-6">
                       <div className="flex items-center gap-3">
-                        <span className="grid size-10 place-items-center rounded-xl bg-ink text-gold">
+                        <span className="icon-pop grid size-10 place-items-center rounded-xl bg-ink text-gold">
                           <Icon size={18} />
                         </span>
                         <span className="text-xs font-semibold text-brand">{ITEM_KIND_LABELS[item.kind]}</span>
@@ -250,7 +250,7 @@ export default async function HomePage() {
                 const Icon = AUDIENCE_ICONS[index % AUDIENCE_ICONS.length];
                 return (
                   <div key={line} className="flex items-start gap-4 rounded-3xl border border-line bg-surface p-6">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
+                    <span className="icon-pop grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
                       <Icon size={18} />
                     </span>
                     <p className="pt-1.5 text-sm font-medium leading-7">{line}</p>
@@ -270,7 +270,7 @@ export default async function HomePage() {
                 const Icon = REQUIREMENT_ICONS[index % REQUIREMENT_ICONS.length];
                 return (
                   <div key={item.title} className="rounded-3xl border border-line bg-paper p-7">
-                    <Icon size={22} className="text-brand" />
+                    <Icon size={22} className="icon-pop text-brand" />
                     <h3 className="mt-5 text-lg font-bold">{item.title}</h3>
                     <p className="mt-2 text-sm leading-7 text-muted">{item.text}</p>
                   </div>
