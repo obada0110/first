@@ -1,47 +1,81 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
-import { listAllProducts, listProductFiles } from "@/lib/products";
-import { formatDate, formatUsd } from "@/lib/utils";
-import { PageHeader } from "@/components/admin/PageHeader";
-import { Flash } from "@/components/admin/Flash";
-import { Pill } from "@/components/admin/StatusPill";
+import { asc, sql } from "drizzle-orm";
+import { db } from "@/db";
+import { orders, productFiles, products } from "@/db/schema";
+import { Badge, btnPrimary, Card, PageHeader } from "@/components/admin/ui";
+import { formatUsd } from "@/lib/utils";
 
-export default async function ProductsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
-  const sp = await searchParams;
-  const products = await listAllProducts();
-  const counts = Object.fromEntries(await Promise.all(products.map(async (p) => [p.id, (await listProductFiles(p.id)).length])));
+export const dynamic = "force-dynamic";
+
+export default async function ProductsPage() {
+  const rows = await db.select().from(products).orderBy(asc(products.sortOrder), asc(products.createdAt));
+  const fileCounts = await db
+    .select({ productId: productFiles.productId, count: sql<number>`count(*)::int` })
+    .from(productFiles)
+    .groupBy(productFiles.productId);
+  const orderCounts = await db
+    .select({ productId: orders.productId, count: sql<number>`count(*)::int` })
+    .from(orders)
+    .groupBy(orders.productId);
+  const filesMap = new Map(fileCounts.map((r) => [r.productId, r.count]));
+  const ordersMap = new Map(orderCounts.map((r) => [r.productId, r.count]));
+
   return (
-    <>
-      <PageHeader title="المنتجات" description="أضف منتجات جديدة دون أي تعديل في الكود؛ كل منتج منشور يحصل على صفحة بيع وصفحة شراء." actions={<Link href="/admin/products/new" className="btn-primary btn-sm"><Plus className="h-4 w-4" /> منتج جديد</Link>} />
-      <Flash sp={sp} />
-      <div className="card overflow-x-auto">
-        <table className="admin-table">
-          <thead><tr><th>المنتج</th><th>السعر</th><th>الحالة</th><th>الملفات</th><th>آخر تحديث</th><th></th></tr></thead>
-          <tbody>
-            {products.map((p) => (
-              <tr key={p.id}>
-                <td>
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 w-14 shrink-0 overflow-hidden rounded-lg bg-gradient-to-br from-brand-100 to-glow-soft/60">
-                      {p.coverUrl && /* eslint-disable-next-line @next/next/no-img-element */ <img src={p.coverUrl} alt="" className="h-full w-full object-cover" />}
-                    </div>
-                    <div className="min-w-0">
-                      <Link href={`/admin/products/${p.id}`} className="font-bold hover:underline">{p.name}</Link>
-                      <div className="truncate text-xs text-ink-muted" dir="ltr">/p/{p.slug}</div>
-                    </div>
-                  </div>
-                </td>
-                <td className="num font-bold">{formatUsd(p.priceCents)}</td>
-                <td><Pill ok={p.status === "published"}>{p.status === "published" ? "منشور" : "مخفي"}</Pill></td>
-                <td className="num">{counts[p.id]}</td>
-                <td className="whitespace-nowrap text-xs text-ink-muted">{formatDate(p.updatedAt)}</td>
-                <td className="text-end"><Link href={`/admin/products/${p.id}`} className="btn-ghost text-xs">تعديل</Link></td>
+    <div className="space-y-8">
+      <PageHeader
+        title="المنتجات"
+        description="أضف منتجات جديدة، وعدّل الأسعار والملفات والمحتوى وحالة النشر."
+        actions={
+          <Link href="/admin/products/new" className={btnPrimary}>
+            + منتج جديد
+          </Link>
+        }
+      />
+
+      <Card>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[720px] text-sm">
+            <thead className="text-xs text-muted">
+              <tr>
+                <th className="pb-3 text-start font-semibold">المنتج</th>
+                <th className="pb-3 text-start font-semibold">السعر</th>
+                <th className="pb-3 text-start font-semibold">الحالة</th>
+                <th className="pb-3 text-start font-semibold">الملفات</th>
+                <th className="pb-3 text-start font-semibold">الطلبات</th>
+                <th className="pb-3 text-start font-semibold">إجراء</th>
               </tr>
-            ))}
-            {products.length === 0 && <tr><td colSpan={6} className="py-10 text-center text-ink-muted">لا توجد منتجات بعد.</td></tr>}
-          </tbody>
-        </table>
-      </div>
-    </>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {rows.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="py-10 text-center text-muted">لا توجد منتجات بعد.</td>
+                </tr>
+              )}
+              {rows.map((product) => (
+                <tr key={product.id}>
+                  <td className="py-4">
+                    <p className="font-semibold">{product.title}</p>
+                    <p className="text-xs text-muted" dir="ltr">/products/{product.slug}</p>
+                  </td>
+                  <td className="py-4 font-semibold" dir="ltr">{formatUsd(product.priceCents)}</td>
+                  <td className="py-4">
+                    <Badge tone={product.status === "published" ? "green" : "gray"}>
+                      {product.status === "published" ? "منشور" : "مخفي"}
+                    </Badge>
+                  </td>
+                  <td className="py-4">{filesMap.get(product.id) ?? 0}</td>
+                  <td className="py-4">{ordersMap.get(product.id) ?? 0}</td>
+                  <td className="py-4">
+                    <Link href={`/admin/products/${product.id}`} className="font-semibold text-brand">
+                      تعديل
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+    </div>
   );
 }

@@ -1,27 +1,55 @@
-import "server-only";
-import { env } from "../env";
+import { stripeProvider } from "./stripe";
 import type { PaymentProvider } from "./types";
-import { noneProvider } from "./providers/none";
-import { stripeProvider } from "./providers/stripe";
 
-/** سجلّ المزوّدين. أضف مزوّدك الجديد هنا فقط. */
-const PROVIDERS: Record<string, PaymentProvider> = {
-  none: noneProvider,
-  stripe: stripeProvider,
-};
+export type { PaymentEvent, CheckoutInput, CheckoutResult, PaymentProvider } from "./types";
 
-export function getPaymentProvider(id = env.paymentProvider): PaymentProvider {
-  return PROVIDERS[id] ?? noneProvider;
+/** سجل مزودي الدفع المتاحين. أضف أي مزود جديد هنا. */
+const providers: PaymentProvider[] = [stripeProvider];
+
+export function getProviderById(id: string): PaymentProvider | undefined {
+  return providers.find((p) => p.id === id);
 }
 
-export function listPaymentProviders() {
-  return Object.values(PROVIDERS);
+/** المزود المختار في PAYMENT_PROVIDER (إن كان مُعدّاً بالكامل) */
+export function getActiveProvider(): PaymentProvider | null {
+  const id = (process.env.PAYMENT_PROVIDER ?? "").trim().toLowerCase();
+  const provider = getProviderById(id);
+  if (!provider) return null;
+  return provider.missingConfig().length === 0 ? provider : null;
 }
 
-/** هل يمكن قبول الدفع فعليًا الآن؟ */
-export function paymentsEnabled() {
-  const p = getPaymentProvider();
-  return p.id !== "none" && p.isConfigured();
+export interface PaymentStatus {
+  enabled: boolean;
+  providerId: string | null;
+  label: string;
+  missing: string[];
 }
 
-export type { PaymentProvider, WebhookOutcome, CheckoutSession } from "./types";
+/** حالة الدفع لعرضها في لوحة التحكم */
+export function getPaymentStatus(): PaymentStatus {
+  const id = (process.env.PAYMENT_PROVIDER ?? "").trim().toLowerCase();
+  if (!id) {
+    return {
+      enabled: false,
+      providerId: null,
+      label: "الدفع غير مفعّل - لم يتم اختيار مزود دفع بعد",
+      missing: ["PAYMENT_PROVIDER"],
+    };
+  }
+  const provider = getProviderById(id);
+  if (!provider) {
+    return {
+      enabled: false,
+      providerId: id,
+      label: `مزود دفع غير معروف: ${id}`,
+      missing: [],
+    };
+  }
+  const missing = provider.missingConfig();
+  return {
+    enabled: missing.length === 0,
+    providerId: provider.id,
+    label: missing.length === 0 ? `مفعّل عبر ${provider.label}` : `${provider.label} غير مكتمل الإعداد`,
+    missing,
+  };
+}

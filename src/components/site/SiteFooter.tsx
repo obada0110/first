@@ -1,0 +1,55 @@
+import Link from "next/link";
+
+export function SiteFooter({
+  brandName,
+  supportEmail,
+  supportUrl,
+}: {
+  brandName: string;
+  supportEmail: string;
+  supportUrl: string;
+}) {
+  return (
+    <footer className="stage-dark text-white/80">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
+        <div>
+          <p className="text-lg font-semibold text-white">{brandName}</p>
+          <p className="mt-3 max-w-xs text-sm leading-7 text-white/60">
+            منتجات رقمية عملية لصناعة الفيديوهات بالذكاء الاصطناعي، مع مسار واضح من الفكرة حتى الفيديو النهائي.
+          </p>
+        </div>
+
+        <nav aria-label="روابط الموقع" className="grid grid-cols-2 gap-3 text-sm">
+          <a href="/#demo" className="hover:text-white">الفيديو التجريبي</a>
+          <a href="/#how" className="hover:text-white">كيف يعمل؟</a>
+          <a href="/#buy" className="hover:text-white">السعر والشراء</a>
+          <a href="/#faq" className="hover:text-white">الأسئلة الشائعة</a>
+          <Link href="/policies/privacy" className="hover:text-white">سياسة الخصوصية</Link>
+          <Link href="/policies/terms" className="hover:text-white">شروط الاستخدام</Link>
+          <Link href="/policies/refund" className="hover:text-white">سياسة الاسترداد</Link>
+        </nav>
+
+        <div className="text-sm">
+          <p className="font-semibold text-white">الدعم والتواصل</p>
+          {supportEmail ? (
+            <a href={`mailto:${supportEmail}`} className="mt-3 block hover:text-white">
+              {supportEmail}
+            </a>
+          ) : (
+            <p className="mt-3 text-white/50">سيُضاف بريد الدعم من لوحة التحكم.</p>
+          )}
+          {supportUrl && (
+            <a href={supportUrl} target="_blank" rel="noopener noreferrer" className="mt-2 block hover:text-white">
+              قناة التواصل الإضافية
+            </a>
+          )}
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-white/45">
+          © {new Date().getFullYear()} {brandName}. جميع الحقوق محفوظة.
+        </p>
+      </div>
+    </footer>
+  );
+}

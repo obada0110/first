@@ -1,15 +1,13 @@
-import { PageHeader } from "@/components/admin/PageHeader";
-import { Flash } from "@/components/admin/Flash";
+import { PageHeader } from "@/components/admin/ui";
 import { ProductForm } from "@/components/admin/ProductForm";
-import { createProductAction } from "../../../actions";
 
-export default async function NewProductPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
-  const sp = await searchParams;
+export const dynamic = "force-dynamic";
+
+export default function NewProductPage() {
   return (
-    <>
-      <PageHeader title="منتج جديد" description="بعد الإنشاء يمكنك رفع الملفات والصورة والفيديو." />
-      <Flash sp={sp} />
-      <ProductForm action={createProductAction} />
-    </>
+    <div className="space-y-8">
+      <PageHeader title="منتج جديد" description="أنشئ المنتج أولاً، ثم أضف ملفاته ومحتوياته من صفحة التعديل. يبدأ المنتج مخفياً حتى تنشره." />
+      <ProductForm />
+    </div>
   );
 }

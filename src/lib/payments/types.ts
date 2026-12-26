@@ -1,33 +1,43 @@
-import type { Order, Product } from "../db/schema";
-
 /**
- * واجهة مزوّد الدفع. لإضافة بوابة جديدة:
- *   1) أنشئ ملفًا في src/lib/payments/providers/<name>.ts ينفّذ هذه الواجهة.
- *   2) سجّله في src/lib/payments/index.ts داخل PROVIDERS.
- *   3) اضبط PAYMENT_PROVIDER=<name> ومتغيرات البيئة الخاصة به.
- * لا يلزم تعديل أي صفحة أو جدول.
+ * واجهة مزود الدفع. لإضافة مزود جديد (مثل PayPal أو Paddle أو Lemon Squeezy):
+ * 1) أنشئ ملفاً يطبّق PaymentProvider.
+ * 2) سجّله في src/lib/payments/index.ts.
+ * لا حاجة لتعديل صفحات الموقع أو قاعدة البيانات.
  */
-export interface CheckoutSession {
-  /** الرابط الذي يُحوَّل إليه المشتري لإتمام الدفع لدى البوابة */
-  redirectUrl: string;
-  /** معرّف الجلسة لدى البوابة (يُخزَّن في الطلب للمطابقة لاحقًا) */
-  providerCheckoutId: string;
+
+export type NormalizedPaymentStatus = "paid" | "pending" | "failed";
+
+/** حدث دفع موحّد بعد التحقق من صحته من المزود */
+export interface PaymentEvent {
+  providerEventId: string;
+  providerSessionId: string;
+  status: NormalizedPaymentStatus;
+  amountCents: number | null;
+  currency: string | null;
+  raw: unknown;
 }
 
-export type WebhookOutcome =
-  | { kind: "paid"; providerCheckoutId: string | null; providerPaymentId: string | null; amountCents: number | null; currency: string | null; eventId: string; eventType: string; raw: unknown }
-  | { kind: "failed"; providerCheckoutId: string | null; eventId: string; eventType: string; raw: unknown }
-  | { kind: "refunded"; providerPaymentId: string | null; eventId: string; eventType: string; raw: unknown }
-  | { kind: "ignored"; eventId: string; eventType: string };
+export interface CheckoutInput {
+  orderId: string;
+  productTitle: string;
+  amountCents: number;
+  currency: string;
+  buyerEmail: string;
+  successUrl: string;
+  cancelUrl: string;
+}
+
+export interface CheckoutResult {
+  providerSessionId: string;
+  redirectUrl: string;
+}
 
 export interface PaymentProvider {
-  readonly id: string;
-  readonly displayName: string;
-  /** هل المفاتيح اللازمة موجودة؟ (لا تعني أن المزوّد اختُبر فعليًا) */
-  isConfigured(): boolean;
-  /** متطلبات الإعداد لعرضها في لوحة التحكم */
-  setupNotes(): string[];
-  createCheckout(args: { order: Order; product: Product; successUrl: string; cancelUrl: string }): Promise<CheckoutSession>;
-  /** يتحقق من توقيع الطلب الوارد ويترجمه إلى نتيجة موحّدة؛ يرمي خطأ إن كان التوقيع غير صالح */
-  parseWebhook(args: { rawBody: string; headers: Headers }): Promise<WebhookOutcome>;
+  id: string;
+  label: string;
+  /** قائمة متغيرات البيئة الناقصة. فارغة = المزود جاهز */
+  missingConfig(): string[];
+  createCheckout(input: CheckoutInput): Promise<CheckoutResult>;
+  /** يتحقق من توقيع الـ webhook ويعيد حدثاً موحّداً، أو null للأحداث غير المهمة */
+  parseWebhook(request: Request): Promise<PaymentEvent | null>;
 }

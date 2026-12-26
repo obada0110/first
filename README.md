@@ -1,105 +1,99 @@
-# متجر المنتجات الرقمية
+# منصة بيع المنتجات الرقمية (عربي - RTL)
 
-موقع عربي (RTL) لبيع المنتجات الرقمية: صفحة بيع تسويقية، نظام منتجات متعدد، لوحة تحكم كاملة، طلبات ودفع قابل للربط بأي بوابة، وتسليم آمن بروابط تحميل مؤقتة.
+موقع متكامل لبيع المنتجات الرقمية مبني بـ **Next.js (App Router)** ومُجهَّز بنسخة واحدة موحّدة للنشر المجاني والتجاري:
 
-> المنتج الأول: حزمة برومبتات وقوالب وسير عمل لصناعة فيديوهات شرح بالذكاء الاصطناعي باستخدام Claude، والتعليق الصوتي عبر ElevenLabs. **اسم المشروع والمنتج مؤقتان** ويُغيَّران من لوحة التحكم.
+- **الاستضافة:** Netlify Free (`netlify.toml` + `@netlify/plugin-nextjs`)
+- **قاعدة البيانات:** Neon Free (PostgreSQL — بدون تاريخ انتهاء)
+- **تخزين الملفات والوسائط:** Cloudflare R2 (10 GB مجاناً + نقل بيانات مجاني بدون رسوم egress)
+- **البريد الإلكتروني (التسليم):** Resend Free (3,000 رسالة/شهر، 100 رسالة/يوم)
+- **الدفع الإلكتروني:** Stripe Checkout (قابل للتوسعة لإضافة مزودين آخرين في `src/lib/payments/`)
 
-## التقنيات
+## الهيكل المختصر
 
-| الطبقة | الاختيار | لماذا |
-|---|---|---|
-| الإطار | Next.js 15 (App Router) + TypeScript + Tailwind | صفحات خادم آمنة، Server Actions للنماذج، لا مفاتيح في المتصفح |
-| قاعدة البيانات | SQLite عبر libsql + Drizzle ORM | بلا إعداد خارجي محليًا، وتعمل في الإنتاج على قرص دائم أو عبر Turso بتغيير متغير واحد |
-| الملفات | مخزن محلي بسلّتين `private` و`public` خلف واجهة `StorageProvider` | ملفات المنتجات لا تُقدَّم مباشرة أبدًا؛ يمكن استبداله بـ S3/Supabase Storage |
-| الدفع | واجهة `PaymentProvider` + سجلّ مزوّدين | إضافة بوابة = ملف واحد، دون تعديل الصفحات أو الجداول |
-| البريد | `EmailProvider` (Resend أو SMTP) | كل رسالة تُسجَّل في `email_log` بحالتها |
-| الخطوط | Cairo + IBM Plex Sans Arabic (محليًا عبر fontsource) | لا اعتماد على Google Fonts وقت التشغيل |
+| المسار | الوظيفة |
+| --- | --- |
+| `src/app/page.tsx` | الصفحة الرئيسية التسويقية (تُقرأ من قاعدة البيانات) |
+| `src/app/products/[slug]` | صفحة تفاصيل كل منتج وشرائه |
+| `src/app/checkout/success` | حالة الطلب بعد الدفع (تظهر "ناجح" فقط بعد تأكيد المزود) |
+| `src/app/download/[token]` | صفحة التحميل الآمن للمشتري |
+| `src/app/uploads/[kind]/[file]` | إعادة توجيه موقّعة لصور الغلاف وفيديوهات العرض من بادئة `media/` فقط في R2 |
+| `src/app/api/download/[token]/[fileId]` | التحقق من الدفع والرابط ثم إعادة التوجيه لرابط R2 مؤقت (5 دقائق) |
+| `src/app/admin/*` | لوحة التحكم (محمية بجلسة موقّعة) |
+| `src/lib/storage.ts` | تخزين Cloudflare R2 بروابط موقّعة (رفع مباشر + تحميل آمن) |
+| `src/lib/payments/` | واجهة مزودي الدفع + Stripe |
+| `src/lib/orders.ts` | الطلبات، أحداث الدفع، التسليم |
+| `src/lib/email.ts` | إرسال البريد عبر Resend |
+| `src/db/schema.ts` | مخطط قاعدة البيانات |
+| `netlify.toml` | إعدادات البناء والنشر على Netlify |
 
-## التشغيل محليًا
+## خطوات النشر (النسخة المعتمدة)
 
-```bash
-npm install
-cp .env.example .env.local      # عدّل AUTH_SECRET على الأقل
-npm run dev                     # http://localhost:3000
+### 1. قاعدة البيانات (Neon)
+1. أنشئ مشروعاً مجانياً على [Neon](https://neon.tech).
+2. انسخ رابط الاتصال **Pooled** (ينتهي بـ `?sslmode=require`) إلى `DATABASE_URL`.
+3. من جهازك أو الطرفية نفّذ:
+   - `npx drizzle-kit push --force`
+   - `npx tsx scripts/seed.ts` (لإنشاء أول مدير ومنتج مؤقت وأسئلة شائعة أولية).
+
+### 2. تخزين الملفات (Cloudflare R2)
+1. أنشئ حاوية (Bucket) جديدة خاصة بالكامل (**Public Access معطّل**).
+   - ملفات المنتجات تُحفظ تحت `products/<productId>/...`
+   - صور الغلاف والفيديوهات تُحفظ تحت `media/<images|videos>/...`
+2. أنشئ مفتاح API بصلاحية **Object Read & Write** على هذه الحاوية فقط، وضع القيم في:
+   - `R2_ACCOUNT_ID`
+   - `R2_ACCESS_KEY_ID`
+   - `R2_SECRET_ACCESS_KEY`
+   - `R2_BUCKET_NAME`
+3. أضف سياسة **CORS** في إعدادات الحاوية حتى يتمكن المتصفح من رفع الملفات مباشرة (استبدل النطاق بنطاق موقعك):
+
+```json
+[
+  {
+    "AllowedOrigins": ["https://your-site.netlify.app", "http://localhost:3000"],
+    "AllowedMethods": ["PUT", "GET", "HEAD"],
+    "AllowedHeaders": ["Content-Type"],
+    "MaxAgeSeconds": 3600
+  }
+]
 ```
 
-- أول زيارة لـ `/admin` تفتح صفحة **إعداد حساب المدير** (مرة واحدة فقط).
-- قاعدة البيانات تُنشأ وتُرحَّل تلقائيًا عند الإقلاع، ويُضاف المنتج الأول بمحتوى توضيحي.
-- نسيت كلمة المرور؟ `node scripts/create-admin.mjs you@example.com "NewPass123"`
+> الرفع يتم مباشرة من متصفح المدير إلى R2 عبر رابط موقّع، مما يتجاوز حدود حجم الدوال في Netlify ويدعم رفع ملفات حتى 500 ميجابايت.
 
-## الهيكل
+### 3. استضافة الموقع (Netlify)
+1. ارفع المشروع إلى مستودع GitHub خاص.
+2. في [Netlify](https://netlify.com): **Add new site → Import an existing project** واختر المستودع.
+   سيُقرأ ملف `netlify.toml` تلقائياً (`npm run build` و`.next` و`@netlify/plugin-nextjs`).
+3. أضف متغيرات البيئة من `.env.example` في **Site settings → Environment variables**.
+   (لا ترفع ملف `.env` إلى المستودع.)
+4. نفّذ **Deploy site**.
 
-```
-src/
-  app/                      الصفحات والمسارات
-    page.tsx                الصفحة الرئيسية (صفحة بيع المنتج الأول + شبكة بقية المنتجات)
-    p/[slug]                صفحة بيع لكل منتج
-    checkout/[slug]         إدخال البريد وبدء الدفع
-    order/[id]              حالة الطلب / النجاح (محمية برمز وصول)
-    download/[token]        صفحة التحميل الآمنة + بث الملفات
-    media/[...path]         الوسائط العامة فقط (صور/فيديو العرض)
-    api/webhooks/[provider] استقبال إشعارات بوابات الدفع
-    api/admin/upload        رفع الملفات بالبث (للمدير فقط)
-    admin/                  لوحة التحكم (منتجات، طلبات، محتوى، إعدادات، تكاملات)
-  lib/
-    db/schema.ts            الجداول (Drizzle)
-    payments/               واجهة الدفع + المزوّدون (none, stripe) + معالجة Webhook
-    email/                  واجهة البريد + القوالب
-    storage/                التخزين الخاص/العام
-    orders.ts               إنشاء الطلب، تأكيد الدفع، التسليم، روابط التحميل، الإحصائيات
-    settings/               إعدادات الموقع ومحتوى الصفحة (Zod + افتراضيات)
-    auth/                   كلمات المرور (scrypt) والجلسات
-drizzle/                    ملفات الترحيل
-scripts/                    migrate / create-admin
-tests/                      اختبارات شاملة عبر HTTP
-```
+### 4. البريد الإلكتروني (Resend)
+1. أنشئ حساباً على [Resend](https://resend.com) ووثّق نطاقك (Domain).
+2. اضبط `RESEND_API_KEY` و`EMAIL_FROM`.
+   (عند عدم ضبطهما تبقى الحالة "غير مفعّل" في لوحة التحكم ويمكن نسخ روابط التحميل يدوياً من صفحة الطلبات.)
 
-## قاعدة البيانات
+### 5. بوابة الدفع (Stripe)
+> تأكد من أن Stripe تدعم استقبال الأموال وتسويتها إلى حسابك البنكي وبلدك.
 
-`admins`, `admin_sessions`, `products`, `product_files`, `customers`, `orders`, `payments`, `webhook_events`, `download_links`, `download_events`, `email_log`, `site_settings`.
+1. اضبط `STRIPE_SECRET_KEY` و`STRIPE_WEBHOOK_SECRET` و`PAYMENT_PROVIDER=stripe`.
+2. أضف webhook يشير إلى `https://your-domain/api/payments/webhook/stripe` للأحداث:
+   `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`.
+3. لا يُعتمد أي طلب ولا يُسمح بالتحميل إلا بعد webhook موقّع يتطابق فيه المبلغ والعملة.
 
-كل الوصول يتم من كود الخادم. لا يتصل المتصفح بقاعدة البيانات مطلقًا، لذلك لا حاجة لسياسات RLS؛ الحماية تتم عبر `requireAdmin()` في كل صفحة/إجراء إداري، ورموز وصول مجزّأة للطلبات وروابط التحميل.
+## الأمان
 
-للانتقال إلى Postgres (Supabase) لاحقًا: الجداول معرّفة في ملف واحد (`schema.ts`) ويمكن إعادة كتابتها بـ `pg-core` مع الإبقاء على بقية الكود كما هو.
+- حاوية R2 خاصة بالكامل ولا تُكشف مفاتيحها أو روابطها الدائمة لأي زائر.
+- مسار `/uploads/[kind]/[file]` لا يقرأ إلا من بادئة `media/` ولا يمكنه الوصول إلى `products/`.
+- روابط تحميل المنتجات عشوائية (32 بايت)، يُخزَّن hash لها فقط، ولها صلاحية وعدد تحميلات محدد.
+- التحميل يتطلب طلباً مدفوعاً مؤكداً، ثم يُحوَّل المشتري إلى رابط R2 موقّع لمدة 5 دقائق فقط.
+- جلسات المدير موقّعة بـ HMAC مع حد لمحاولات تسجيل الدخول الفاشلة.
 
-## الدفع
+## التشغيل المحلي
 
-- الافتراضي `PAYMENT_PROVIDER=none`: زر الشراء يسجّل طلبًا **معلّقًا** ببريد الزائر ويخبره بوضوح أن الدفع غير متاح. لا تُعرض أي عملية كناجحة دون تأكيد حقيقي.
-- `stripe`: تنفيذ مرجعي كامل (Checkout + Webhook بتوقيع HMAC + idempotency + مطابقة المبلغ والعملة). **لم يُختبر بمفاتيح حقيقية** داخل هذا المستودع؛ فعّله فقط إن كان Stripe يدعم بلد حسابك.
-- التأكيد اليدوي من لوحة التحكم (لطلب معلّق) هو إجراء بشري موثّق بملاحظة واسم المدير، ويُستخدم عند استلام المبلغ خارج البوابة (تحويل بنكي مثلًا).
+1. انسخ `.env.example` إلى `.env` واضبط القيم.
+2. `npm install`
+3. `npx drizzle-kit push --force`
+4. `npx tsx scripts/seed.ts`
+5. `npm run dev`
 
-### إضافة بوابة جديدة
-
-1. أنشئ `src/lib/payments/providers/<name>.ts` ينفّذ `PaymentProvider` (`createCheckout` + `parseWebhook`).
-2. سجّله في `PROVIDERS` داخل `src/lib/payments/index.ts`.
-3. اضبط `PAYMENT_PROVIDER=<name>` ومفاتيحه، ووجّه إشعارات البوابة إلى `APP_URL/api/webhooks/<name>`.
-
-## التسليم
-
-عند تأكيد الدفع (من Webhook أو يدويًا): يُحدَّث الطلب → يُسجَّل الدفع → يُنشأ رابط تحميل (رمز عشوائي مخزّن مجزّأً، بصلاحية زمنية وعدد مرات) → يُرسل بريد التأكيد (أو يُسجَّل «لم تُرسل» إن لم تكن خدمة البريد مفعّلة) → يظهر الرابط للمشتري في صفحة طلبه وللمدير في لوحة التحكم. إعادة الإرسال تُلغي الرابط السابق وتُنشئ رابطًا جديدًا.
-
-## الاختبارات
-
-```bash
-npm run dev                 # أو npm run build && npm start
-node tests/e2e.mjs          # 27 فحصًا: الإعداد، الدخول، الرفع، الحماية، الشراء، التأكيد، التحميل، الإدارة
-```
-
-اختبار مسار البوابة بإشعارات موقّعة فعليًا:
-
-```bash
-PAYMENT_PROVIDER=stripe STRIPE_SECRET_KEY=sk_test_x STRIPE_WEBHOOK_SECRET=whsec_test \
-DATABASE_URL=file:./data/test-webhook.db STORAGE_DIR=./storage-test npm start
-DATABASE_URL=file:./data/test-webhook.db STRIPE_WEBHOOK_SECRET=whsec_test node tests/webhook.mjs
-```
-
-## النشر
-
-يحتاج التطبيق إلى خادم Node مع **قرص دائم** لقاعدة البيانات ومجلد التخزين (مثل VPS أو Railway/Fly/Render مع Volume). على منصات بلا قرص دائم (Vercel) استخدم Turso لقاعدة البيانات (`DATABASE_URL=libsql://...`) وبدّل `StorageProvider` إلى S3/Supabase Storage.
-
-```bash
-npm ci && npm run build
-APP_URL=https://your-domain.com AUTH_SECRET=... npm start
-```
-
-أعد تشغيل التطبيق بعد أي تغيير في متغيرات البيئة. راجع حالة الخدمات من **لوحة التحكم ← الدفع والبريد**.
+لتغيير كلمة مرور المدير: `npx tsx scripts/create-admin.ts admin@example.com "كلمة-مرور-قوية"`
