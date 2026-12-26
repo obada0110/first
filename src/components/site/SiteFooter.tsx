@@ -2,10 +2,12 @@ import Link from "next/link";
 
 export function SiteFooter({
   brandName,
+  ownerName,
   supportEmail,
   supportUrl,
 }: {
   brandName: string;
+  ownerName: string;
   supportEmail: string;
   supportUrl: string;
 }) {
@@ -47,7 +49,7 @@ export function SiteFooter({
       </div>
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-white/45">
-          © {new Date().getFullYear()} {brandName}. جميع الحقوق محفوظة.
+          © {new Date().getFullYear()} {ownerName}. جميع الحقوق محفوظة.
         </p>
       </div>
     </footer>

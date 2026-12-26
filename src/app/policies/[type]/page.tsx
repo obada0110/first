@@ -39,7 +39,7 @@ export default async function PolicyPage({ params }: { params: Promise<{ type: s
           </div>
         </article>
       </main>
-      <SiteFooter brandName={settings["brand.name"]} supportEmail={settings["brand.supportEmail"]} supportUrl={settings["brand.supportUrl"]} />
+      <SiteFooter brandName={settings["brand.name"]} ownerName={settings["brand.owner"]} supportEmail={settings["brand.supportEmail"]} supportUrl={settings["brand.supportUrl"]} />
     </>
   );
 }

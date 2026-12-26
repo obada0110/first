@@ -37,7 +37,7 @@ export default async function DownloadPage({ params }: { params: Promise<{ token
           )}
         </div>
       </main>
-      <SiteFooter brandName={settings["brand.name"]} supportEmail={settings["brand.supportEmail"]} supportUrl={settings["brand.supportUrl"]} />
+      <SiteFooter brandName={settings["brand.name"]} ownerName={settings["brand.owner"]} supportEmail={settings["brand.supportEmail"]} supportUrl={settings["brand.supportUrl"]} />
     </>
   );
 }

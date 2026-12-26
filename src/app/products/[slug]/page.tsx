@@ -174,7 +174,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
           </div>
         </section>
       </main>
-      <SiteFooter brandName={settings["brand.name"]} supportEmail={settings["brand.supportEmail"]} supportUrl={settings["brand.supportUrl"]} />
+      <SiteFooter brandName={settings["brand.name"]} ownerName={settings["brand.owner"]} supportEmail={settings["brand.supportEmail"]} supportUrl={settings["brand.supportUrl"]} />
     </>
   );
 }

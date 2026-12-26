@@ -366,7 +366,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-      <SiteFooter brandName={brand} supportEmail={supportEmail} supportUrl={supportUrl} />
+      <SiteFooter brandName={brand} ownerName={settings["brand.owner"]} supportEmail={supportEmail} supportUrl={supportUrl} />
     </>
   );
 }
