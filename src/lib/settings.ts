@@ -124,7 +124,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   "brand.name": "من صنع قناة تقدر تبنيها",
   "brand.tagline": "حزم رقمية لصناعة الفيديوهات بالذكاء الاصطناعي",
   "brand.owner": "تقدر تبنيها",
-  "brand.supportEmail": "",
+  "brand.supportEmail": "ubada0116@gmail.com",
   "brand.supportUrl": "",
   "social.youtube": "https://youtube.com/@taqdartabniha?si=eVbftwHSAoaSLcJ1",
   "social.facebook": "https://www.facebook.com/taqdartabniha",
@@ -149,7 +149,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
 
   "how.heading": "خمس خطوات من الفكرة إلى الفيديو النهائي",
   "how.items":
-    "صدّر الحزمة لكلود | افتح ملف العمل والدليل في Claude لتبدأ.\nاختر فكرة الفيديو | حدّد الموضوع والجمهور والمدة المناسبة.\nجهّز التعليق الصوتي | ElevenLabs ورصيده المجاني يكفيك في البداية.\nكلود يعدّل ويُنتج | يكتب Claude السيناريو ويقسّم المشاهد ويجهّز البرومبتات، ثم تُنتج الفيديو وتعدّله.\nكلود يسلّمك الفيديو النهائي | راجع النتيجة النهائية قبل النشر.",
+    "صدّر الحزمة لكلود | افتح ملف العمل والدليل في Claude لتبدأ.\nاختر فكرة الفيديو | حدّد الموضوع والجمهور والمدة المناسبة.\nجهّز التعليق الصوتي | ElevenLabs ورصيده المجاني يكفيك في البداية.\nكلود يكتب ويعدّل ويقصّ ويُنتج الفيديو بنفسه | من السيناريو وتقسيم المشاهد حتى الفيديو الجاهز.\nكلود يسلّمك الفيديو النهائي | ويعدّله لك إذا أردت تعديله.",
 
   "package.heading": "ماذا ستحصل عليه داخل الحزمة؟",
   "package.description": "محتوى توضيحي مؤقت يُستبدل من لوحة التحكم.",

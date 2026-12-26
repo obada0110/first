@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { VideoPlayer } from "@/components/site/VideoPlayer";
+import { PhoneShowcase } from "@/components/site/PhoneShowcase";
 import { BuyCard } from "@/components/site/BuyCard";
 import { MobileBuyBar } from "@/components/site/MobileBuyBar";
 import {
@@ -147,7 +147,13 @@ export default async function HomePage() {
           <div className="mx-auto max-w-5xl">
             <SectionTitle title={settings["demo.heading"]} text={settings["demo.description"]} />
             <div className="mt-12">
-              <VideoPlayer url={settings["demo.videoUrl"]} title={settings["demo.heading"]} aspect="portrait" />
+              <PhoneShowcase
+                items={[
+                  { src: settings["demo.videoUrl"], title: "الفيديو التجريبي" },
+                  { src: "/videos/showcase-oil-platform.mp4", title: "تطور منصة النفط" },
+                  { src: "/videos/showcase-bridge.mp4", title: "تطور الجسر" },
+                ]}
+              />
             </div>
           </div>
         </section>

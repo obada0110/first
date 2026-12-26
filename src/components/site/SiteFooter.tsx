@@ -46,18 +46,30 @@ export async function SiteFooter({
             <p className="mt-3 text-white/50">سيُضاف بريد الدعم من لوحة التحكم.</p>
           )}
           {(youtube || facebook) && (
-            <div className="mt-5 space-y-2">
+            <div className="mt-5">
               <p className="font-semibold text-white">تابعنا</p>
-              {youtube && (
-                <a href={youtube} target="_blank" rel="noopener noreferrer" className="block hover:text-white">
-                  شاهد قناتنا على يوتيوب
-                </a>
-              )}
-              {facebook && (
-                <a href={facebook} target="_blank" rel="noopener noreferrer" className="block hover:text-white">
-                  تابع صفحتنا على فيسبوك
-                </a>
-              )}
+              <div className="mt-3 flex flex-col gap-2">
+                {youtube && (
+                  <a
+                    href={youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-ring icon-pop inline-flex w-fit items-center rounded-full border border-white/20 px-4 py-2 text-white hover:bg-white/10"
+                  >
+                    شاهد قناتنا على يوتيوب
+                  </a>
+                )}
+                {facebook && (
+                  <a
+                    href={facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-ring icon-pop inline-flex w-fit items-center rounded-full border border-white/20 px-4 py-2 text-white hover:bg-white/10"
+                  >
+                    تابع صفحتنا على فيسبوك
+                  </a>
+                )}
+              </div>
             </div>
           )}
           {supportUrl && (
