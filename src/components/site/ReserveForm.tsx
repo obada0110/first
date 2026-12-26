@@ -4,7 +4,7 @@ import { useState } from "react";
 import { apiJson } from "@/lib/client-api";
 import { Check, Lock } from "lucide-react";
 
-/** نموذج الحجز بالبريد. يعرض نجاحاً فقط بعد أن يحفظ الخادم الحجز فعلياً. */
+/** نموذج تسجيل البريد لحين تفعيل الدفع. يعرض نجاحاً فقط بعد أن يحفظ الخادم البريد فعلياً. */
 export function ReserveForm({ productSlug, productTitle }: { productSlug: string; productTitle: string }) {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -19,21 +19,21 @@ export function ReserveForm({ productSlug, productTitle }: { productSlug: string
     const result = await apiJson<{ message?: string }>("/api/reservations", "POST", { productSlug, email });
     setLoading(false);
     if (result.ok) {
-      setSaved(result.data.message ?? "تم حفظ حجزك.");
+      setSaved(result.data.message ?? "تم تسجيل بريدك.");
       return;
     }
-    setError(result.error || "تعذّر حفظ الحجز. حاول مرة أخرى.");
+    setError(result.error || "تعذّر تسجيل البريد. حاول مرة أخرى.");
   }
 
   if (saved) {
     return (
       <div role="status" className="box-pop rounded-3xl border border-mint/40 bg-mint/10 p-6">
         <p className="flex items-center gap-2 text-base font-bold">
-          <Check size={18} className="icon-pop text-mint" /> تم حفظ حجزك
+          <Check size={18} className="icon-pop text-mint" /> تم تسجيل بريدك
         </p>
         <p className="mt-3 text-sm leading-7 text-ink/80">{saved}</p>
         <p className="mt-3 text-sm leading-7 text-ink/80">
-          الحجز مرتبط بالمنتج «{productTitle}». الشراء الفعلي لن يتم إلا بعد تفعيل وسيلة دفع حقيقية.
+          المنتج: {productTitle}. لم يكتمل الشراء بعد، ولن يتم إلا بعد تفعيل وسيلة دفع حقيقية.
         </p>
       </div>
     );
@@ -61,7 +61,7 @@ export function ReserveForm({ productSlug, productTitle }: { productSlug: string
         disabled={loading}
         className="btn-primary focus-ring icon-pop flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-semibold text-white disabled:opacity-60"
       >
-        {loading ? "جارٍ حفظ الحجز..." : "احجز مكاني"}
+        {loading ? "جارٍ التسجيل..." : "تأكيد بريدي"}
       </button>
       {error && (
         <p role="alert" className="box-pop rounded-2xl bg-danger/10 px-4 py-3 text-sm text-danger">
@@ -70,7 +70,7 @@ export function ReserveForm({ productSlug, productTitle }: { productSlug: string
       )}
       <p className="flex items-start gap-2 text-xs leading-6 text-muted">
         <Lock size={14} className="mt-1 shrink-0 text-brand" />
-        لن يُخصم أي مبلغ الآن. يُستخدم بريدك فقط لحفظ الحجز، ولا نشاركه مع أي طرف.
+        لن يُخصم أي مبلغ الآن. يُستخدم بريدك فقط لتسجيل اهتمامك بالشراء، ولا نشاركه مع أي طرف.
       </p>
     </form>
   );

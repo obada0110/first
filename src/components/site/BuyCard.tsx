@@ -63,8 +63,8 @@ export function BuyCard({
       <ul className="mt-6 space-y-3 text-sm text-ink/80">
         {[
           "وصول فوري لرابط تحميل آمن بعد تأكيد الدفع",
-          "برومبتات وقوالب وملفات عمل قابلة للتعديل",
-          "دليل استخدام يشرح سير العمل خطوة بخطوة",
+          "ملف عمل قابل للتعديل",
+          "دليل استخدام ومثال تطبيقي",
         ].map((item) => (
           <li key={item} className="flex items-start gap-3">
             <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-mint/15 text-mint">
@@ -97,7 +97,7 @@ export function BuyCard({
             disabled={!canBuy || loading}
             className="icon-pop btn-primary focus-ring flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-semibold text-white"
           >
-            {loading ? "جارٍ تحويلك إلى الدفع..." : `اشترِ الآن · ${priceLabel}`}
+            {loading ? "جارٍ تحويلك إلى الدفع..." : `شراء الآن · ${priceLabel}`}
           </button>
           {error && (
             <p role="alert" className="box-pop rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
@@ -111,10 +111,10 @@ export function BuyCard({
             href={`/reserve/${productSlug}`}
             className="btn-primary focus-ring icon-pop flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-semibold text-white"
           >
-            احجز نسختك · {priceLabel}
+            شراء الآن · {priceLabel}
           </Link>
           <p className="text-center text-xs leading-6 text-muted">
-            الحجز يحفظ بريدك فقط، ولا يُخصم أي مبلغ.
+            الدفع غير مفعّل بعد. لن يُخصم أي مبلغ الآن.
           </p>
         </div>
       )}

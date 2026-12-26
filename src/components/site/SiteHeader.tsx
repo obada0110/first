@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BrandName } from "@/components/site/BrandName";
 import { MobileMenu } from "@/components/site/MobileMenu";
@@ -15,19 +16,20 @@ export function SiteHeader({ brandName, tagline }: { brandName: string; tagline:
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-stage/85 text-white backdrop-blur-xl">
       <div className="mx-auto grid h-[4.25rem] max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-5">
-        <Link href="/" className="focus-ring icon-pop flex min-w-0 items-center col-start-1 row-start-1 justify-self-start gap-3 rounded-lg">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand to-brand-deep text-base font-bold shadow-lg shadow-brand/40">
-            ✦
-          </span>
-          <span className="flex min-w-0 flex-col leading-tight">
+        <Link href="/" className="focus-ring icon-pop col-start-1 row-start-1 flex min-w-0 items-center justify-self-start gap-3 rounded-lg">
+          <span className="flex min-w-0 flex-col items-end leading-tight">
             <BrandName name={brandName} className="truncate text-lg md:text-xl" />
             <span className="hidden text-[11px] text-white/55 sm:block">{tagline}</span>
           </span>
+          <Image
+            src="/brand/logo.png"
+            alt=""
+            width={44}
+            height={44}
+            priority
+            className="size-11 shrink-0 rounded-xl ring-1 ring-white/15"
+          />
         </Link>
-
-        <div className="col-start-2 row-start-1 justify-self-center">
-          <MobileMenu items={NAV_HOME} ctaHref="/#buy" ctaLabel="اشترِ الآن" />
-        </div>
 
         <nav className="col-start-2 row-start-1 hidden items-center justify-self-center gap-1 lg:flex" aria-label="التنقل الرئيسي">
           {NAV_HOME.map((item) => (
@@ -47,8 +49,9 @@ export function SiteHeader({ brandName, tagline }: { brandName: string; tagline:
             href="/#buy"
             className="icon-pop btn-primary focus-ring hidden rounded-full px-5 py-2.5 text-sm font-semibold text-white sm:inline-flex"
           >
-            اشترِ الآن
+            شراء الآن
           </Link>
+          <MobileMenu items={NAV_HOME} ctaHref="/#buy" ctaLabel="شراء الآن" />
         </div>
       </div>
     </header>

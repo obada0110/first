@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { BrandName } from "@/components/site/BrandName";
+import { getSettings } from "@/lib/settings";
 
-export function SiteFooter({
+export async function SiteFooter({
   brandName,
   ownerName,
   supportEmail,
@@ -12,6 +13,9 @@ export function SiteFooter({
   supportEmail: string;
   supportUrl: string;
 }) {
+  const settings = await getSettings();
+  const youtube = settings["social.youtube"];
+  const facebook = settings["social.facebook"];
   return (
     <footer className="stage-dark text-white/80">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
@@ -40,6 +44,21 @@ export function SiteFooter({
             </a>
           ) : (
             <p className="mt-3 text-white/50">سيُضاف بريد الدعم من لوحة التحكم.</p>
+          )}
+          {(youtube || facebook) && (
+            <div className="mt-5 space-y-2">
+              <p className="font-semibold text-white">تابعنا</p>
+              {youtube && (
+                <a href={youtube} target="_blank" rel="noopener noreferrer" className="block hover:text-white">
+                  شاهد قناتنا على يوتيوب
+                </a>
+              )}
+              {facebook && (
+                <a href={facebook} target="_blank" rel="noopener noreferrer" className="block hover:text-white">
+                  تابع صفحتنا على فيسبوك
+                </a>
+              )}
+            </div>
           )}
           {supportUrl && (
             <a href={supportUrl} target="_blank" rel="noopener noreferrer" className="mt-2 block hover:text-white">

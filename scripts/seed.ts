@@ -49,7 +49,7 @@ async function seedProduct() {
     .insert(products)
     .values({
       slug: "first-product",
-      title: "المنتج الأول (اسم مؤقت)",
+      title: "حزمة عمل فيديوهات بكلود",
       tagline: "حزمة تجريبية مؤقتة - استبدل كل المحتوى من لوحة التحكم",
       description:
         "هذا وصف توضيحي مؤقت للمنتج الأول.\nاستبدله من لوحة التحكم بوصف المنتج النهائي.",
@@ -61,10 +61,8 @@ async function seedProduct() {
     .returning({ id: products.id });
 
   await db.insert(productItems).values([
-    { productId: product.id, kind: "prompt", title: "برومبتات السيناريو (مثال مؤقت)", description: "عنصر توضيحي - استبدله بالمحتوى الفعلي.", sortOrder: 1 },
-    { productId: product.id, kind: "template", title: "قالب تقسيم المشاهد (مثال مؤقت)", description: "عنصر توضيحي - استبدله بالمحتوى الفعلي.", sortOrder: 2 },
-    { productId: product.id, kind: "workfile", title: "ملف العمل (مثال مؤقت)", description: "عنصر توضيحي - ارفع الملف الحقيقي من لوحة التحكم.", sortOrder: 3 },
-    { productId: product.id, kind: "guide", title: "دليل الاستخدام (مثال مؤقت)", description: "عنصر توضيحي - استبدله بالدليل النهائي.", sortOrder: 4 },
+    { productId: product.id, kind: "workfile", title: "ملف عمل (مثال مؤقت)", description: "عنصر توضيحي - ارفع الملف الحقيقي من لوحة التحكم.", sortOrder: 3 },
+    { productId: product.id, kind: "guide", title: "دليل استخدام (مثال مؤقت)", description: "عنصر توضيحي - استبدله بالدليل النهائي.", sortOrder: 4 },
     { productId: product.id, kind: "example", title: "مثال تطبيقي (مثال مؤقت)", description: "عنصر توضيحي - استبدله بمثال حقيقي.", sortOrder: 5 },
   ]);
   console.log("[seed] تم إنشاء المنتج التجريبي المؤقت (منشور، بدون ملفات بعد).");
@@ -83,8 +81,8 @@ async function seedFaqs() {
       sortOrder: 1,
     },
     {
-      question: "هل أستطيع تعديل البرومبتات؟",
-      answer: "نعم. البرومبتات والقوالب قابلة للتعديل لتناسب فكرتك وأسلوبك.",
+      question: "هل أستطيع تعديل الملفات؟",
+      answer: "نعم. ملف العمل قابل للتعديل ليناسب فكرتك وأسلوبك.",
       sortOrder: 2,
     },
     {

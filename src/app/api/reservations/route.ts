@@ -16,6 +16,6 @@ export async function POST(req: Request) {
 
   return Response.json({
     ok: true,
-    message: "تم حفظ حجزك بالبريد الذي أدخلته. لم يُخصم أي مبلغ، ولن يُعتبر هذا شراءً.",
+    message: "تم تسجيل بريدك. الدفع غير مفعّل بعد، ولم يُخصم أي مبلغ ولم يكتمل أي شراء.",
   });
 }

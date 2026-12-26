@@ -17,7 +17,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getPublishedProductBySlug(slug).catch(() => null);
-  return { title: product ? `احجز ${product.title}` : "الحجز غير متاح" };
+  return { title: product ? `شراء ${product.title}` : "الصفحة غير متاحة" };
 }
 
 export default async function ReservePage({ params }: Props) {
@@ -40,7 +40,7 @@ export default async function ReservePage({ params }: Props) {
                 <ChevronLeft size={14} className="rtl:rotate-180" /> العودة إلى المنتج
               </Link>
             </nav>
-            <p className="mt-8 text-sm font-medium text-brand">حجز نسخة</p>
+            <p className="mt-8 text-sm font-medium text-brand">شراء الآن</p>
             <h1 className="font-display mt-3 text-3xl leading-[1.35] md:text-4xl">
               {product.title}
             </h1>
@@ -48,7 +48,7 @@ export default async function ReservePage({ params }: Props) {
               {formatUsd(product.priceCents)} <span className="text-sm font-normal text-muted">· دولار أمريكي</span>
             </p>
             <p className="mt-6 text-sm leading-8 text-muted">
-              وسيلة الدفع لم تُفعَّل بعد. احجز بريدك الآن ليُحفظ حجزك لدينا، ولن يُخصم أي مبلغ قبل أن يكتمل الدفع فعلياً.
+              وسيلة الدفع لم تُفعَّل بعد، لذلك لا يمكن إتمام الشراء الآن. سجّل بريدك، ولن يُخصم أي مبلغ إلا بعد أن يكتمل الدفع فعلياً.
             </p>
           </section>
 
