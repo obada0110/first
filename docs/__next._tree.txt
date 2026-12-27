@@ -1,0 +1,4 @@
+:HL["/first/_next/static/chunks/00knztrg-kyyi.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap","style"]
+1:[["children",{"s":"__PAGE__","h":128}]]
+0:{"b":"oPHHPbhLlOtmjDq01bzF6","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
