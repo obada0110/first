@@ -79,9 +79,14 @@ export default async function ProductPage({ params, searchParams }: Props) {
         <section className="px-5 py-20">
           <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <h2 className="text-2xl font-bold">شاهد النتيجة</h2>
+              <h2 className="text-2xl font-bold">{settings["demo.heading"]}</h2>
+              <p className="mt-3 text-sm leading-7 text-muted">{settings["demo.description"]}</p>
               <div className="mt-6">
-                <VideoPlayer url={product.demoVideoUrl} title={product.title} />
+                <VideoPlayer
+                  url={product.demoVideoUrl || settings["demo.videoUrl"]}
+                  title={product.title}
+                  aspect="portrait"
+                />
               </div>
               {descriptionParagraphs.length > 0 && (
                 <div className="mt-12 space-y-4 text-base leading-8 text-ink/80">

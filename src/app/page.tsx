@@ -133,7 +133,7 @@ export default async function HomePage() {
               <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/65">
                 <li className="flex items-center gap-2"><Check size={15} className="text-mint" /> منتج رقمي فوري</li>
                 <li className="flex items-center gap-2"><Check size={15} className="text-mint" /> خطوات منظمة للمبتدئين</li>
-                <li className="flex items-center gap-2"><Check size={15} className="text-mint" /> يعمل مع Claude وElevenLabs</li>
+                <li className="flex items-center gap-2"><Check size={15} className="text-mint" /> يعمل مع Claude</li>
               </ul>
             </div>
             <div className="reveal reveal-d2">

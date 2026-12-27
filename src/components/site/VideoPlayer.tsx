@@ -22,8 +22,7 @@ export function VideoPlayer({
       <div className={`${frameClass} grid place-items-center stage-dark`}>
         <div className="max-w-sm px-6 text-center text-white">
           <div className="mx-auto grid size-14 place-items-center rounded-full bg-white/10 text-2xl">▶</div>
-          <p className="mt-4 text-base font-medium">فيديو العرض التجريبي سيُضاف قريباً</p>
-          <p className="mt-2 text-sm text-white/60">يُضاف الفيديو الحقيقي من لوحة التحكم عند جاهزيته.</p>
+          <p className="mt-4 text-base font-medium">فيديو العرض غير متاح حالياً</p>
         </div>
       </div>
     );
