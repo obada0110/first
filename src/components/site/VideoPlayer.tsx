@@ -64,7 +64,6 @@ export function VideoPlayer({
   if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url) || url.startsWith("/uploads/")) {
     return (
       <div className={frameClass}>
-        {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
         <video className="absolute inset-0 size-full bg-black object-contain" controls playsInline preload="metadata" src={url} aria-label={title} />
       </div>
     );

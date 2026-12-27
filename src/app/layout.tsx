@@ -30,6 +30,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* الخط يُحمَّل من Google Fonts. next/font/google يحتاج الوصول إلى googleapis أثناء البناء، لذلك نُبقي الرابط المباشر */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font -- خط عربي مُحمَّل بعلامة link عمداً */}
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"

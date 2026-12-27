@@ -15,7 +15,7 @@ const NAV_HOME = [
 export function SiteHeader({ brandName, tagline }: { brandName: string; tagline: string }) {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-stage/85 text-white backdrop-blur-xl">
-      <div className="mx-auto grid h-[4.25rem] max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-5">
+      <div className="relative mx-auto grid h-[4.25rem] max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-5">
         <Link href="/" className="focus-ring col-start-1 row-start-1 flex min-w-0 items-center justify-self-start gap-3 rounded-lg">
           <span className="flex min-w-0 flex-col items-end leading-tight">
             <BrandName name={brandName} className="truncate text-lg md:text-xl" />
@@ -38,7 +38,7 @@ export function SiteHeader({ brandName, tagline }: { brandName: string; tagline:
           ))}
         </nav>
 
-        <div className="col-start-3 row-start-1 flex items-center justify-self-end gap-2">
+        <div className="col-start-3 row-start-1 flex items-center justify-self-end gap-2 pl-14 lg:pl-0">
           <ThemeToggle />
           <Link
             href="/#buy"
@@ -46,6 +46,10 @@ export function SiteHeader({ brandName, tagline }: { brandName: string; tagline:
           >
             شراء الآن
           </Link>
+        </div>
+
+        {/* زر القائمة في أقصى اليسار أعلى الترويسة (الجوال فقط) */}
+        <div className="absolute left-4 top-1/2 -translate-y-1/2 lg:hidden">
           <MobileMenu items={NAV_HOME} ctaHref="/#buy" ctaLabel="شراء الآن" />
         </div>
       </div>
