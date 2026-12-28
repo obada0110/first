@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /download/
+Disallow: /checkout/
+
+Sitemap: https://obada0110.github.io/first/sitemap.xml

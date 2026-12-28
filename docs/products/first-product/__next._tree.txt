@@ -1,0 +1,6 @@
+:HL["/first/_next/static/chunks/00knztrg-kyyi.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"first-product","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"products","h":64,"c":"$Q2"}]]
+0:{"b":"oPHHPbhLlOtmjDq01bzF6","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

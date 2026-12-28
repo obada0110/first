@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  --color-ink: #0b0a12;
+  --color-ink-soft: #17152a;
+  --color-paper: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-line: #e5e0d4;
+  --color-muted: #6b6878;
+  --color-brand: #6a4cff;
+  --color-brand-deep: #4a2ed8;
+  --color-brand-soft: #efebff;
+  --color-gold: #e8b04b;
+  --color-mint: #2fbf9b;
+  --color-danger: #d9364f;
+  /* ألوان ثابتة داكنة: الواجهة الرئيسية والتذييل والترويسة تبقى داكنة في الوضعين */
+  --color-stage: #0b0a12;
+  --color-stage-soft: #17152a;
+  /* خلفية العناصر الداكنة الصغيرة (أيقونات، مربعات): تتغير قليلًا في الوضع الداكن */
+  --color-panel: #0b0a12;
+}
+
+/* خطّا TF1 وTF2 (ملفاتهما في public/fonts) */
+@font-face {
+  font-family: "VIP Hala TF";
+  src: url("/fonts/vip-hala-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cairo Black TF";
+  src: url("/fonts/cairo-black.ttf") format("truetype");
+  font-weight: 900;
+  font-display: swap;
+}
+
+.font-display {
+  font-family: "Cairo Black TF", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+.font-brand {
+  font-family: "VIP Hala TF", "Cairo Black TF", "IBM Plex Sans Arabic", sans-serif;
+}
+h1,
+h2 {
+  font-family: "Cairo Black TF", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+/* الوضع الداكن: يُفعَّل عبر data-theme="dark" على عنصر html */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0d0c16;
+  --color-surface: #16142a;
+  --color-line: #2c2947;
+  --color-muted: #aaa6c2;
+  --color-ink: #f1efff;
+  --color-brand: #8b74ff;
+  --color-brand-deep: #6a4cff;
+  --color-brand-soft: #2a2352;
+  --color-panel: #221e40;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+/* خلفية الأقسام الداكنة: توهج خفيف وشبكة دقيقة */
+.stage-dark {
+  background-color: var(--color-stage);
+  background-image:
+    radial-gradient(60% 50% at 85% 0%, rgba(106, 76, 255, 0.35), transparent 70%),
+    radial-gradient(40% 40% at 0% 100%, rgba(232, 176, 75, 0.14), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+}
+
+.card-glow {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 20px 50px -30px rgba(11, 10, 18, 0.35);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #7d5fff 0%, #5234e8 100%);
+  box-shadow: 0 12px 30px -12px rgba(106, 76, 255, 0.8);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -14px rgba(106, 76, 255, 0.9);
+  filter: brightness(1.05);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.focus-ring:focus-visible {
+  outline: 3px solid rgba(106, 76, 255, 0.45);
+  outline-offset: 2px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes flow {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.reveal {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.reveal-d1 {
+  animation-delay: 0.1s;
+}
+.reveal-d2 {
+  animation-delay: 0.2s;
+}
+.reveal-d3 {
+  animation-delay: 0.3s;
+}
+.float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+.flow-line {
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  background-size: 200% 100%;
+  animation: flow 2.6s linear infinite;
+}
+.live-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+/* حركة الضغط: تكبير خفيف مع زيادة استدارة الحواف */
+@property --gold-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes gold-orbit {
+  to {
+    --gold-angle: 360deg;
+  }
+}
+
+.icon-pop,
+.box-pop,
+.gold-edge {
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.35s ease, box-shadow 0.35s ease;
+}
+.box-pop {
+  border-radius: 2rem;
+}
+.icon-pop:hover,
+.icon-pop:active {
+  transform: scale(1.12);
+  border-radius: 42%;
+}
+.box-pop:hover,
+.box-pop:active {
+  transform: scale(1.03);
+  border-radius: 2.5rem;
+}
+
+/* خط ذهبي متحرك يدور على حواف الأيقونات والمربعات عند المرور والضغط والتركيز بلوحة المفاتيح */
+.icon-pop::before,
+.box-pop::before,
+.gold-edge::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--gold-angle),
+    transparent 0deg,
+    transparent 230deg,
+    var(--color-gold) 290deg,
+    #fff3cf 320deg,
+    var(--color-gold) 345deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+.icon-pop:hover::before,
+.icon-pop:active::before,
+.icon-pop:focus-visible::before,
+.box-pop:hover::before,
+.box-pop:active::before,
+.box-pop:focus-visible::before,
+.gold-edge:hover::before,
+.gold-edge:active::before,
+.gold-edge:focus-visible::before {
+  opacity: 1;
+  animation: gold-orbit 2.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-pop::before,
+  .box-pop::before,
+  .gold-edge::before {
+    animation: none !important;
+  }
+}
+
+/* كل أيقونة lucide في الموقع (ما عدا الموجودة داخل مربع .icon-pop حتى لا تتضاعف الحركة) */
+svg.lucide {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+svg.lucide:hover,
+svg.lucide:active {
+  transform: scale(1.18);
+}
+.icon-pop svg.lucide:hover,
+.icon-pop svg.lucide:active {
+  transform: none;
+}
+
+/* ظهور الأقسام عند التمرير. يعمل فقط عندما يكون الجافاسكربت مفعّلاً (الصنف js-ready) */
+html.js-ready main > section:not(:first-child).reveal-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.js-ready main > section.reveal-scroll.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* شريط تقدم القراءة أعلى الصفحة */
+.progress-bar {
+  background: linear-gradient(90deg, var(--color-gold), #ff9ec7, var(--color-brand));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* تأثير الزجاج الشفاف على الأيقونات (الوضعان الفاتح والداكن) */
+:root {
+  --glass-tint: rgba(255, 255, 255, 0.3);
+  --glass-edge: rgba(255, 255, 255, 0.65);
+  --glass-sheen: rgba(255, 255, 255, 0.5);
+}
+html[data-theme="dark"] {
+  --glass-tint: rgba(255, 255, 255, 0.1);
+  --glass-edge: rgba(255, 255, 255, 0.28);
+  --glass-sheen: rgba(255, 255, 255, 0.16);
+}
+.icon-pop:not(.btn-primary) {
+  backdrop-filter: blur(14px) saturate(170%);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  box-shadow: inset 0 0 0 999px var(--glass-tint), inset 0 0 0 1px var(--glass-edge);
+}
+.icon-pop:not(.btn-primary)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(135deg, var(--glass-sheen), transparent 52%);
+}
+.icon-pop:not(.btn-primary) > * {
+  position: relative;
+  z-index: 1;
+}
